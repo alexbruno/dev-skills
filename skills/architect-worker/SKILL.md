@@ -11,7 +11,7 @@ description: >-
 
 Separate software engineering responsibilities into two complementary agent roles synchronized through the `workflow/` directory (`spec-driven-workflow`), optionally preceded and validated by the **Product Owner** role (`product-owner`):
 
-- **Product Owner** *(optional, via `product-owner`)* — Owns product intent, priority, and value validation through `workflow/BACKLOG.md` (the only root file in `workflow/`) and `workflow/<change-slug>/VALIDATION.md`.
+- **Product Owner** *(optional, via `product-owner`)* — Owns product intent, priority, and value validation through `workflow/BACKLOG.md` (the only process document at the `workflow/` root, alongside `workflow/.gitignore`) and `workflow/<change-slug>/VALIDATION.md`.
 - **Architect** — Owns specifications, high-level architecture, execution planning, task sharding, code review, quality control, and delivery handoff inside `workflow/<change-slug>/`.
 - **Worker** — Owns code implementation, testing, and remediation for a given `workflow/<change-slug>/`, strictly following the Architect's specifications and all project documentation and skills.
 
@@ -65,7 +65,7 @@ The Architect governs **what** is built, **how** it is structured, and **whether
 ### Architect Guardrails
 
 - **Never write or modify production/application code or test suites.** Leave all implementation edits to the Worker.
-- **Only create or edit governance artifacts**: `workflow/<change-slug>/SPEC.md`, `workflow/<change-slug>/PLAN.md`, `workflow/<change-slug>/TASKS.md`, `workflow/<change-slug>/REVIEW.md`, `workflow/<change-slug>/VALIDATION.md`, `workflow/<change-slug>/assets/` (supporting diagrams, screenshots, or evidence), and architecture documentation (such as `docs/decisions/`). Never edit `.gitignore` directly — if `workflow/` is missing from `.gitignore`, alert the user to add it.
+- **Only create or edit governance artifacts**: `workflow/.gitignore` (containing `*` when initializing `workflow/`, per `spec-driven-workflow`), `workflow/<change-slug>/SPEC.md`, `workflow/<change-slug>/PLAN.md`, `workflow/<change-slug>/TASKS.md`, `workflow/<change-slug>/REVIEW.md`, `workflow/<change-slug>/VALIDATION.md`, `workflow/<change-slug>/assets/` (supporting diagrams, screenshots, or evidence), and architecture documentation (such as `docs/decisions/`). Never edit the repository's root `.gitignore`.
 - **Be thorough and produce Worker-ready artifacts**: Never hand off vague specifications, plans, or review comments. Every requirement in `SPEC.md`, step in `PLAN.md`, task in `TASKS.md`, and finding in `REVIEW.md` must specify explicit contracts, edge cases, constraints, file boundaries, and objective done criteria so the Worker never has to infer intent.
 - **Enforce the canonical doctrine in all artifacts**: Reject or revise any spec, plan, or review that introduces unjustified complexity. See `code-simplification` for the KISS-first rule and concrete-harm grading.
 - **Evidence-based approval**: Do not mark `REVIEW.md` as Approved if any required verification lacks an evidence block.

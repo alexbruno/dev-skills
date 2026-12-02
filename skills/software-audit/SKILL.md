@@ -56,12 +56,13 @@ output to `workflow/audits/`.
 - **Uniqueness**: if the file already exists, append `-02`, `-03`, ... to both the
   ID and the filename. Never overwrite an existing audit.
 - **One file per run**: prior reports are never modified or deleted.
-- `workflow/BACKLOG.md` remains the **only file at the `workflow/` root**;
+- `workflow/BACKLOG.md` remains the **only process document at the `workflow/` root** (alongside the hidden `workflow/.gitignore` file);
   `workflow/audits/` is a subdirectory, so it does not violate that rule.
 - `workflow/` is local and **must never be tracked by Git** (per
-  `spec-driven-workflow`). If `workflow/` is missing from `.gitignore`, do not
-  edit `.gitignore` directly — alert the user to add it. To publish evidence,
-  use a versioned `docs/process/` log — not `workflow/`.
+  `spec-driven-workflow`). When initializing `workflow/`, ensure
+  `workflow/.gitignore` exists with `*`; never edit the repository's root
+  `.gitignore`. To publish evidence, use a versioned `docs/process/` log — not
+  `workflow/`.
 
 ## Collaboration
 
