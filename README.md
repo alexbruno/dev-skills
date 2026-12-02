@@ -1,44 +1,81 @@
 # dev-skills
 
-Curated agent skills for AI spec-driven development, sequential reasoning, and pragmatic software engineering.
+Curated, stack-agnostic agent skills for **spec-driven development**, **evidence-based verification**, **rapid onboarding to unfamiliar stacks**, and **eliminating recurring agent errors**.
 
 > **Repository Convention**: All skills, templates, and documentation in this repository are written in **English** so they can be shared and installed universally across any codebase.
 
-## Available Skills
+## How the Skills Work Together
+
+The repository is organized as a modular engineering system rather than disconnected prompts. Each skill owns one job (see [Skill Authoring Standard](./docs/skill-authoring.md)) and composes along the delivery lifecycle:
+
+```mermaid
+flowchart TD
+    P["0. Product Framing (optional)\nproduct-owner"] --> A["1. Discovery & Onboarding\nenvironment-preflight · codebase-indexing · unfamiliar-stack-onboarding"]
+    A --> B["2. Spec & Planning (Architect)\narchitect · spec-driven-workflow · planning-and-task-breakdown · decision-records"]
+    B --> C["3. Incremental Build (Developer)\ndeveloper · incremental-implementation · code-simplification · systematic-debugging"]
+    C --> D["4. Verify, Review & Audit (Architect / Auditor)\nverification-and-testing · code-review · software-audit"]
+    D --> E["5. Learn & Release\nerror-to-guardrail · changelog-management · npm-version-management"]
+    E -.->|"Recurring error -> permanent check"| A
+```
+
+- **Lean / Solo Mode (default for fast sprints)**: Start with `environment-preflight` (+ `unfamiliar-stack-onboarding` on new stacks), scope work in `workflow/<change-slug>/SPEC.md` and `PLAN.md`, build in verified slices (`incremental-implementation` + `verification-and-testing`), and convert recurring agent mistakes into deterministic checks (`error-to-guardrail`).
+- **Multi-Role / Governance Mode (optional)**: Add `product-owner` (`workflow/BACKLOG.md` & `VALIDATION.md`), `architect` (specification, planning, review), `developer` (focused implementation), and `software-audit` (`workflow/audits/<Audit ID>.md`) when larger initiatives or multi-agent coordination warrant them.
+- **Zero Repo Pollution**: `workflow/` is self-ignored via a dedicated `workflow/.gitignore` (`*`), keeping local planning artifacts out of Git without modifying the repository's root `.gitignore`.
+- **Safety & Advisory Guardrails**: Skills never auto-install third-party packages, never mutate host/MCP configuration, never run destructive release/Git commands automatically, and require `<REDACTED>` secret hygiene in audit outputs.
+
+## Available Skills (18)
+
+### Discovery & Stack Onboarding
 
 | Skill | Description |
 | :--- | :--- |
-| [`architect-worker`](./skills/architect-worker/SKILL.md) | Role-based multi-agent workflow separating specification, planning, architecture, and review (`Architect`) from implementation (`Worker`). |
-| [`changelog-management`](./skills/changelog-management/SKILL.md) | Standardized changelog maintenance following Keep a Changelog and SemVer, tracking notable changes in `CHANGELOG.md`. |
-| [`code-review`](./skills/code-review/SKILL.md) | Structured, seven-axis code review aligned with `spec-driven-workflow` (`SPEC.md`, `PLAN.md`, `REVIEW.md`). |
-| [`code-simplification`](./skills/code-simplification/SKILL.md) | Simplify code for human readability, clarity, and directness without changing behavior. |
-| [`codebase-indexing`](./skills/codebase-indexing/SKILL.md) | Index, synchronize, and query a codebase using CodeGraph (`.codegraph/`) and Markdown-formatted Repomix snapshots. |
-| [`decision-records`](./skills/decision-records/SKILL.md) | Document significant architectural and technical trade-offs as lightweight ADRs. |
-| [`environment-preflight`](./skills/environment-preflight/SKILL.md) | Inspect project stack and verify shell/CLI access to required development tools, notifying the user of any gaps. |
+| [`environment-preflight`](./skills/environment-preflight/SKILL.md) | Inspect project stack and verify shell/CLI access to required development tools, notifying the user of any gaps without mutating the system. |
+| [`codebase-indexing`](./skills/codebase-indexing/SKILL.md) | Index, synchronize, and query a codebase using pre-installed CodeGraph (`.codegraph/`) and Repomix (`repomix-output.md`) binaries, guiding users to official docs when missing. |
+| [`unfamiliar-stack-onboarding`](./skills/unfamiliar-stack-onboarding/SKILL.md) | Learn the local idiom of an unfamiliar language/framework, establish the fastest feedback loop, and prove a working vertical slice before abstracting. |
+
+### Workflow, Planning & Roles
+
+| Skill | Description |
+| :--- | :--- |
+| [`spec-driven-workflow`](./skills/spec-driven-workflow/SKILL.md) | Default engineering workflow using `workflow/.gitignore` (`*`), root `workflow/BACKLOG.md`, and scoped `workflow/<change-slug>/` artifacts (`SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, `VALIDATION.md`). |
+| [`planning-and-task-breakdown`](./skills/planning-and-task-breakdown/SKILL.md) | Stack-agnostic, read-only execution planning and task decomposition aligned with `SPEC.md`, `PLAN.md`, and conditional `TASKS.md`. |
+| [`decision-records`](./skills/decision-records/SKILL.md) | Document significant architectural and technical trade-offs as lightweight, immutable ADRs in `docs/decisions/`. |
+| [`architect`](./skills/architect/SKILL.md) | Optional Software Architect role owning specification, high-level architecture, execution planning, task sharding, and code review in `workflow/<change-slug>/`. |
+| [`developer`](./skills/developer/SKILL.md) | Optional Software Developer role owning focused code implementation, testing, and review remediation against an Architect's `workflow/<change-slug>/` plan. |
+| [`product-owner`](./skills/product-owner/SKILL.md) | Optional Scrum/Kanban Product Owner role for backlog framing (`workflow/BACKLOG.md`) and delivery value validation (`VALIDATION.md`). |
+
+### Implementation & Debugging
+
+| Skill | Description |
+| :--- | :--- |
 | [`incremental-implementation`](./skills/incremental-implementation/SKILL.md) | Build features and refactorings in small, verified vertical slices aligned with `PLAN.md` and `TASKS.md`. |
-| [`npm-version-management`](./skills/npm-version-management/SKILL.md) | Enforce disciplined NPM package versioning via `npm version` CLI, keeping `package.json` synchronized with Git version tags. |
-| [`planning-and-task-breakdown`](./skills/planning-and-task-breakdown/SKILL.md) | Stack-agnostic execution planning and task decomposition aligned with `SPEC.md`, `PLAN.md`, and conditional `TASKS.md`. |
-| [`product-owner`](./skills/product-owner/SKILL.md) | Scrum and Kanban Product Owner role for product backlog/demand framing (`BACKLOG.md`) and delivery value validation (`VALIDATION.md`). |
-| [`software-audit`](./skills/software-audit/SKILL.md) | Senior architect/auditor role for systematic, evidence-backed quality audits (correctness, security, architecture, reliability, performance, maintainability, compliance, KISS, SOLID), writing one report per run to `workflow/audits/<Audit ID>.md`. |
-| [`spec-driven-workflow`](./skills/spec-driven-workflow/SKILL.md) | Default software engineering workflow using `workflow/BACKLOG.md` at the root and scoped `workflow/<change-slug>/` subdirectories (`SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, and conditional `VALIDATION.md`) to frame, specify, plan, execute, review, and validate changes. |
-| [`systematic-debugging`](./skills/systematic-debugging/SKILL.md) | Root-cause analysis, regression testing, and disciplined debugging before applying fixes. |
-| [`verification-and-testing`](./skills/verification-and-testing/SKILL.md) | Evidence-based verification gates and meaningful test coverage aligned with `SPEC.md` acceptance criteria. |
+| [`code-simplification`](./skills/code-simplification/SKILL.md) | Canonical KISS-first doctrine (with SOLID as a contextual OOP heuristic) to simplify code for human readability without changing behavior. |
+| [`systematic-debugging`](./skills/systematic-debugging/SKILL.md) | Root-cause analysis, failing regression tests, and disciplined debugging before applying fixes. |
+
+### Verification, Review & Auditing
+
+| Skill | Description |
+| :--- | :--- |
+| [`verification-and-testing`](./skills/verification-and-testing/SKILL.md) | Evidence-based verification gates requiring fresh command/output proof and meaningful test coverage before any completion claim. |
+| [`code-review`](./skills/code-review/SKILL.md) | Structured, seven-axis code review aligned with `spec-driven-workflow` (`SPEC.md`, `PLAN.md`, `REVIEW.md`), with untrusted PR input guardrails. |
+| [`software-audit`](./skills/software-audit/SKILL.md) | On-demand comprehensive quality and security audit across nine dimensions, writing immutable, secret-redacted reports to `workflow/audits/<Audit ID>.md`. |
+
+### Continuous Improvement & Release Hygiene
+
+| Skill | Description |
+| :--- | :--- |
+| [`error-to-guardrail`](./skills/error-to-guardrail/SKILL.md) | Convert recurring agent error classes into the cheapest deterministic guardrail in strict priority order: automated check (test/lint/typecheck/CI) > `AGENTS.md`/config rule > skill note. |
+| [`changelog-management`](./skills/changelog-management/SKILL.md) | Standardized changelog maintenance following Keep a Changelog and SemVer in `CHANGELOG.md`. |
+| [`npm-version-management`](./skills/npm-version-management/SKILL.md) | Advisory policy for `npm version` workflow: detects manual `package.json` version edits or Git tag drift via read-only checks and guides the user without running destructive commands. |
+
+## Authoring Standard
+
+All skills follow [docs/skill-authoring.md](./docs/skill-authoring.md) (one skill = one job, concise frontmatter with positive/negative triggers, context-budget discipline).
 
 ## Installation
 
-Install all skills or a specific skill into any project using your preferred agent skills workflow:
-
-### Using `skills` CLI
+Install all skills or a specific skill into any project using the `skills` CLI:
 
 ```bash
 npx skills add alexbruno/dev-skills
-```
-
-### Manual Installation
-
-Copy the desired skill directory from `skills/` into your project's agent skills folder (for example, `.agents/skills/` or `.claude/skills/`):
-
-```bash
-mkdir -p .agents/skills
-cp -r skills/spec-driven-workflow .agents/skills/
 ```

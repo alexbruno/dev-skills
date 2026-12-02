@@ -46,7 +46,7 @@ workflow/
 ```
 
 - **Audit reports (`workflow/audits/`)**: the `software-audit` skill writes one immutable report per audit run to `workflow/audits/AUDIT-<YYYYMMDD>-<scope-slug>.md` (e.g., `workflow/audits/AUDIT-20261127-full-repo.md`), where the filename is the same `Audit ID` recorded in the report header. Existing reports are never edited or deleted; `workflow/audits/` is a subdirectory, so `BACKLOG.md` remains the only process document at the `workflow/` root (alongside `workflow/.gitignore`).
-- **Why `<change-slug>/` is mandatory**: Isolating every initiative in its own `workflow/<change-slug>/` directory allows multiple agents to work in parallel on different plans (as long as their code scopes do not conflict), and allows an Architect to specify and plan upcoming items in `workflow/<slug-b>/` while a Worker implements an already-approved plan in `workflow/<slug-a>/`.
+- **Why `<change-slug>/` is mandatory**: Isolating every initiative in its own `workflow/<change-slug>/` directory allows multiple agents to work in parallel on different plans (as long as their code scopes do not conflict), and allows an Architect (`architect`) to specify and plan upcoming items in `workflow/<slug-b>/` while a Developer (`developer`) implements an already-approved plan in `workflow/<slug-a>/`.
 - **Never place `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, or `VALIDATION.md` directly in `workflow/` root.**
 
 If `workflow/`, `workflow/<change-slug>/`, or any required artifact does not exist yet, **create the directory and initialize the missing files automatically** using the templates in `./resources/`.
@@ -92,6 +92,7 @@ Create `workflow/<change-slug>/SPEC.md` first for any new feature, bug fix, or a
   - State both **Goals** and **Non-Goals** to prevent scope creep.
   - Write testable **Acceptance Criteria** so completion is objective.
   - For bug fixes, document reproduction steps, expected vs. actual behavior, and root cause (once known).
+  - **Backlog traceability**: Whenever a change originates from `workflow/BACKLOG.md`, immediately add a relative link to `./<change-slug>/` (e.g., ``[`<change-slug>/`](./<change-slug>/)``) on that backlog item's row (and Active Demand Brief, if present) and set its status to `In Downstream` so the Product Owner and reviewers can navigate directly to the change directory without scanning `workflow/`.
 
 ### 2. `workflow/<change-slug>/PLAN.md` — Map Execution Steps
 
@@ -150,5 +151,5 @@ Before considering a change (`workflow/<change-slug>/`) complete:
 5. **Ask the user for final sign-off and cleanup**: Once the plan, tasks (if any), review, and validation (if used) are complete, explicitly ask the user if everything is ready and whether the completed `workflow/<change-slug>/` artifacts can be cleaned up.
    - **Never delete** the root `workflow/` directory, `workflow/.gitignore`, or `workflow/BACKLOG.md`.
    - When the user confirms cleanup for a completed change, **delete the completed `workflow/<change-slug>/` subdirectory** (along with its `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, `VALIDATION.md`, and `assets/`), without touching other active `workflow/<other-slug>/` subdirectories.
-   - If `workflow/BACKLOG.md` was used, preserve the backlog table (keeping ongoing items), clear only the completed demand brief if appropriate, and remove completed-change files inside `workflow/assets/` that are no longer referenced by ongoing `BACKLOG.md` items.
+   - If `workflow/BACKLOG.md` was used, preserve the backlog table (keeping ongoing items), clear the deleted `./<change-slug>/` link (`—`) on the completed row so no dangling links remain, clear only the completed demand brief if appropriate, and remove completed-change files inside `workflow/assets/` that are no longer referenced by ongoing `BACKLOG.md` items.
 6. If the change edits a `SKILL.md`, it follows `docs/skill-authoring.md`.

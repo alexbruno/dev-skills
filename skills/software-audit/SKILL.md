@@ -32,7 +32,7 @@ output to `workflow/audits/`.
 | 1. SPEC (Architect) | Requirements, security/NFR, testability, ADR alignment | Spec Audit |
 | 2. PLAN (Architect) | Technical soundness, risk mitigation, verification strategy, boundaries | Plan Audit |
 | 3. TASKS (Architect) | Decomposition quality, dependencies, parallel scope isolation | Task Sharding Audit |
-| 4. IMPLEMENT (Worker) | Correctness, security hygiene, test quality, conventions, incremental verification | Implementation Audit |
+| 4. IMPLEMENT (Developer) | Correctness, security hygiene, test quality, conventions, incremental verification | Implementation Audit |
 | 5. REVIEW (Architect) | Review thoroughness, severity calibration, verified resolution, gate enforcement | Review Audit |
 | 6. VALIDATION (PO + Architect) | Value delivery, acceptance satisfaction, production readiness | Validation Audit |
 | Continuous / Ad-hoc | Repository-wide audit, technical debt, security posture, architecture fitness | Comprehensive Audit |
@@ -69,10 +69,10 @@ output to `workflow/audits/`.
 - **Product Owner** (`product-owner`): audit `BACKLOG.md` for ambiguous
   acceptance criteria, missing security/NFR requirements, unclassified risk, and
   incomplete DoR; co-sign or challenge `VALIDATION.md`.
-- **Architect / Worker** (`architect-worker`): audit `SPEC.md`/`PLAN.md` for
+- **Architect / Developer** (`architect`, `developer`): audit `SPEC.md`/`PLAN.md` for
   decision quality, threat coverage, test strategy, rollback, and cross-cutting
   concerns; audit `REVIEW.md` for severity calibration and verified resolution;
-  spot-check Worker slices for convention compliance and test-first discipline.
+  spot-check Developer slices for convention compliance and test-first discipline.
 - **Parallel work**: when multiple `workflow/<slug>/` exist, check scope
   isolation, shared dependencies, and architectural consistency.
 
@@ -216,7 +216,7 @@ out of this file on purpose to preserve context.
 
 ## Guardrails & Ethics
 
-- **No production code changes**: the auditor recommends; Architect/Worker implement.
+- **No production code changes**: the auditor recommends; Architect and Developer implement.
 - **No package installation or host mutation**: never install or auto-download packages or run MCP setup commands; only check whether audit/indexing tools are already available and guide the user if missing.
 - **Secret redaction & credential hygiene**: never read `.env`, private key, or credential files verbatim unless explicitly authorized by the user (prefer `.env.example`, config schemas, or redacted scanner metadata). **Never** paste raw secret values, tokens, passwords, API keys, or unredacted scanner output into any audit report or snippet — always replace secret values with `<REDACTED>` and report only the file path, line number, and secret category.
 - **No scope creep**: audit the agreed scope; out-of-scope risks are `Informational`.

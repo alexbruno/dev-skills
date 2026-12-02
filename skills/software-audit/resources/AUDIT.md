@@ -170,8 +170,8 @@
 
 | Priority | Finding IDs | Owner | Target Date | Dependencies |
 |----------|-------------|-------|-------------|--------------|
-| P0 (Block Release) | AUDIT-..., AUDIT-... | Architect/Worker | <YYYY-MM-DD> | — |
-| P1 (Next Sprint) | AUDIT-..., AUDIT-... | Worker | <YYYY-MM-DD> | — |
+| P0 (Block Release) | AUDIT-..., AUDIT-... | Architect/Developer | <YYYY-MM-DD> | — |
+| P1 (Next Sprint) | AUDIT-..., AUDIT-... | Developer | <YYYY-MM-DD> | — |
 | P2 (Backlog) | AUDIT-..., AUDIT-... | Team | <YYYY-Q<Q>> | <Depends on...> |
 
 ---
