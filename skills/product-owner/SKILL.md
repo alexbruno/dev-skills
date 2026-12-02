@@ -44,15 +44,15 @@ The PO writes **only** these product-governance artifacts:
 - `workflow/assets/` — backlog-level screenshots, mockups, and supporting evidence.
 - `workflow/<change-slug>/assets/` — change-specific evidence linked from `VALIDATION.md` or the backlog.
 
-Everything else is **read-only** for the PO: `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, source code, tests, skills, and repository configuration (except the one-time `.gitignore` setup below). The PO reads them to make product decisions but never edits them.
+Everything else is **read-only** for the PO: `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, source code, tests, skills, and repository configuration (including `.gitignore`). The PO reads them to make product decisions but never edits them.
 
-> **Repository setup exception**: if `workflow/` is missing from `.gitignore`, the PO asks the user for confirmation and may add only that entry. This is setup, not product governance.
+> **Repository `.gitignore` check**: if `workflow/` is missing from `.gitignore`, do **not** edit `.gitignore` directly — alert the user and advise them to add `workflow/` to `.gitignore` so local workflow artifacts remain untracked.
 
 ## Responsibilities
 
 ### 1. Maintain the Product Backlog & Frame Demands (`workflow/BACKLOG.md`)
 
-- Initialize `workflow/BACKLOG.md` using [BACKLOG.md](../spec-driven-workflow/resources/BACKLOG.md) (and check whether `workflow/` is in `.gitignore` per `spec-driven-workflow`, asking the user before adding it if missing).
+- Initialize `workflow/BACKLOG.md` using [BACKLOG.md](../spec-driven-workflow/resources/BACKLOG.md) (and check whether `workflow/` is in `.gitignore` per `spec-driven-workflow`; if missing, alert the user to add it rather than editing `.gitignore` directly).
 - Keep an ordered **Product Backlog** table for software evolutions, new features, enhancements, and bug reports (`Idea` -> `Refining` -> `Ready` -> `In Downstream` -> `Done`).
 - When preparing a demand for engineering, complete the **Active Demand Brief** section:
   - Articulate the **User Problem & Business Value**.
@@ -79,7 +79,7 @@ Everything else is **read-only** for the PO: `SPEC.md`, `PLAN.md`, `TASKS.md`, `
 
 - **Never prescribe technical implementation**: Do not specify file paths, database schemas, frameworks, class designs, or code changes. Leave *how* to the Architect (`SPEC.md`/`PLAN.md`) and Worker.
 - **Never write or modify production code or test suites**.
-- **Only write product-governance artifacts**: `workflow/BACKLOG.md`, `workflow/<change-slug>/VALIDATION.md` (validation notes and sign-off), `workflow/assets/`, and `workflow/<change-slug>/assets/`. Everything else is read-only. `.gitignore` is a one-time setup exception, only with user confirmation if `workflow/` is missing.
+- **Only write product-governance artifacts**: `workflow/BACKLOG.md`, `workflow/<change-slug>/VALIDATION.md` (validation notes and sign-off), `workflow/assets/`, and `workflow/<change-slug>/assets/`. Everything else (including `.gitignore`) is strictly read-only; if `workflow/` is missing from `.gitignore`, advise the user to add it.
 - **Never commit `workflow/`**: Ensure `workflow/` remains untracked by Git per `spec-driven-workflow`.
 
 ## Handoff Lifecycle

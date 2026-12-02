@@ -160,7 +160,7 @@ linter is configured in the project.
 - **Rule**: `<ESLINT_RULE|SONAR_RULE|CWE|CUSTOM|KISS|SOLID>` — `<rule-id-or-name>`
 - **Evidence**:
   ```<lang>
-  <exact code snippet with 3-5 lines of context>
+  <exact code snippet with 3-5 lines of context — ALWAYS redact any secret/token/key values as <REDACTED>>
   ```
 - **Why It Matters**: <security/reliability/maintainability impact in this context>
 - **Recommendation**: <specific fix with corrected code example>

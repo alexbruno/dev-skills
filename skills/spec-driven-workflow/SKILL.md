@@ -65,7 +65,7 @@ Any agent or contributor in **any phase** (`BACKLOG.md`, `SPEC.md`, `PLAN.md`, `
 
 The `workflow/` directory—including `workflow/assets/` and all subdirectories—contains local process-management and guidance artifacts and **must never be tracked by Git**:
 
-- Check whether `workflow/` is listed in the repository's `.gitignore`; if it is missing, ask the user for confirmation before adding it.
+- Check whether `workflow/` is listed in the repository's `.gitignore`; if it is missing, **do not edit `.gitignore` directly** — alert the user and advise them to add `workflow/` to `.gitignore`.
 - Never stage or commit `workflow/` or any files inside it. If `workflow/` is somehow already tracked, warn the user before untrack/cleanup operations.
 
 ## Artifact Lifecycle

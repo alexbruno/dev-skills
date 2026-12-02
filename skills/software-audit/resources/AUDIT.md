@@ -49,7 +49,7 @@
 - **Discovery Method**: `<CodeGraph query: "..." | Repomix pattern: "..." | Manual review | SAST tool: <tool> | SCA tool: <tool> | Linter: <tool>>`
 - **Evidence**:
   ```<language>
-  <code snippet or spec excerpt demonstrating the issue>
+  <code snippet or spec excerpt demonstrating the issue — ALWAYS replace any secret/token/password/key values with <REDACTED>>
   ```
 - **Impact**: <Business/technical consequence if unaddressed — quantify where possible>
 - **Recommendation**: <Specific, actionable remediation with code/config example>
@@ -189,11 +189,13 @@
 
 ## Appendix: Tooling Evidence (Optional)
 
+> **Redaction rule**: Never paste raw secrets, tokens, private keys, or unredacted secret-scanner matches into this appendix. Record only sanitized summaries (file path, line number, rule/secret type) with all credential values replaced by `<REDACTED>`.
+
 <details>
-<summary>SAST/SCA/Secrets Scan Outputs</summary>
+<summary>SAST/SCA/Secrets Scan Summaries (Redacted)</summary>
 
 ```
-<Paste relevant tool output here or link to CI artifact>
+<Paste sanitized summary only (counts, file paths, line numbers, rule IDs) — NO raw secret values>
 ```
 
 </details>

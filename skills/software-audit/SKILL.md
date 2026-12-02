@@ -59,8 +59,9 @@ output to `workflow/audits/`.
 - `workflow/BACKLOG.md` remains the **only file at the `workflow/` root**;
   `workflow/audits/` is a subdirectory, so it does not violate that rule.
 - `workflow/` is local and **must never be tracked by Git** (per
-  `spec-driven-workflow`). To publish evidence, use a versioned `docs/process/`
-  log — not `workflow/`.
+  `spec-driven-workflow`). If `workflow/` is missing from `.gitignore`, do not
+  edit `.gitignore` directly — alert the user to add it. To publish evidence,
+  use a versioned `docs/process/` log — not `workflow/`.
 
 ## Collaboration
 
@@ -82,21 +83,23 @@ delete them during cleanup), but do not version them. CodeGraph manages its own
 `.codegraph/.gitignore`; the Repomix output should be gitignored. This avoids
 merge conflicts in distributed teams with different branches, IDEs, and agents.
 
-### Pre-Audit Index Protocol (mandatory when supported source files exist)
+### Pre-Audit Index Protocol (only when tools are pre-installed)
 
-1. **Check/initialize CodeGraph**:
+Follow the **No-Install Guardrail** in `codebase-indexing`: **never install packages** (no `npm install` or auto-downloading via `npx`) and **never modify host/MCP configuration**. Only verify whether `codegraph` and `repomix` are already available in the user's environment (`command -v codegraph`, `command -v repomix`, or `./node_modules/.bin/<tool>`):
+
+1. **Check/initialize CodeGraph** *(only when supported source files exist AND `codegraph` is installed)*:
    ```bash
    [ -d .codegraph ] && [ -s .codegraph/codegraph.db ] && codegraph sync || (codegraph init && codegraph index)
    ```
-2. **Update Repomix**:
+2. **Update Repomix** *(only when `repomix` is installed)*:
    ```bash
-   npx -y repomix --style markdown -o repomix-output.md
+   repomix --style markdown -o repomix-output.md
    ```
-3. **Verify**: `codegraph explore "entry point main"` returns results;
-   `repomix-output.md` reflects the current tree.
-4. **Document index state** in the report's Context & Scope: CodeGraph
-   (`indexed | stale — synced | N/A — no supported source`), Repomix
-   (`updated | stale — refreshed | missing — created`), and the commit SHA.
+3. **If either tool is missing**: do **not** install or auto-download it. Inform the user which tool is missing, provide the step-by-step setup instructions from `codebase-indexing` so the user can install it themselves if desired, and proceed using the Fallback below.
+4. **Verify (when available)**: `codegraph explore "entry point main"` returns results; `repomix-output.md` reflects the current tree.
+5. **Document index state** in the report's Context & Scope: CodeGraph
+   (`indexed | stale — synced | unavailable — not installed | N/A — no supported source`), Repomix
+   (`updated | stale — refreshed | missing — created | unavailable — not installed`), and the commit SHA.
 
 **Docs-only / no-supported-source detection**: follow the pre-check and fallback logic in `codebase-indexing` (the canonical rule). If `codebase-indexing` marks CodeGraph `N/A`, document the index state as `CodeGraph: N/A — no supported source` in the report's Context & Scope, and use Repomix/plain reads.
 
@@ -213,6 +216,8 @@ out of this file on purpose to preserve context.
 ## Guardrails & Ethics
 
 - **No production code changes**: the auditor recommends; Architect/Worker implement.
+- **No package installation or host mutation**: never install or auto-download packages or run MCP setup commands; only check whether audit/indexing tools are already available and guide the user if missing.
+- **Secret redaction & credential hygiene**: never read `.env`, private key, or credential files verbatim unless explicitly authorized by the user (prefer `.env.example`, config schemas, or redacted scanner metadata). **Never** paste raw secret values, tokens, passwords, API keys, or unredacted scanner output into any audit report or snippet — always replace secret values with `<REDACTED>` and report only the file path, line number, and secret category.
 - **No scope creep**: audit the agreed scope; out-of-scope risks are `Informational`.
 - **Evidence only**: every finding must be reproducible from artifacts or code.
 - **Constructive tone**: findings are improvement opportunities, not blame.
