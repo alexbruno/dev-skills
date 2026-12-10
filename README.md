@@ -30,7 +30,7 @@ flowchart TD
 | Skill | Description |
 | :--- | :--- |
 | [`environment-preflight`](./skills/environment-preflight/SKILL.md) | Inspect project stack and verify shell/CLI access to required development tools, notifying the user of any gaps without mutating the system. |
-| [`codebase-indexing`](./skills/codebase-indexing/SKILL.md) | Index, synchronize, and query a codebase using pre-installed CodeGraph (`.codegraph/`) and Repomix (`repomix-output.md`) binaries, guiding users to official docs when missing. |
+| [`codebase-indexing`](./skills/codebase-indexing/SKILL.md) | Index, synchronize, and query a codebase using pre-installed CodeGraph (`.codegraph/`) and Repomix (`.codegraph/repomix-output.md`, with root fallback) binaries, guiding users to official docs when missing. |
 | [`unfamiliar-stack-onboarding`](./skills/unfamiliar-stack-onboarding/SKILL.md) | Learn the local idiom of an unfamiliar language/framework, establish the fastest feedback loop, and prove a working vertical slice before abstracting. |
 
 ### Workflow, Planning & Roles
