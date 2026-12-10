@@ -28,7 +28,7 @@ The Architect writes **only** governance and architecture artifacts:
 
 - `workflow/.gitignore` — initialized with `*` when creating `workflow/` (per `spec-driven-workflow`).
 - `workflow/<change-slug>/SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, `VALIDATION.md`, and `workflow/<change-slug>/assets/`.
-- `workflow/BACKLOG.md` *(minimal traceability update only)* — when pulling a backlog item into `workflow/<change-slug>/`, add the relative link `./<change-slug>/` and set its status to `In Downstream` (never alter PO priorities, problem statements, or acceptance expectations).
+- `workflow/BACKLOG.md` *(minimal traceability update only)* — when pulling a backlog item into `workflow/<change-slug>/`, add the relative link `./<change-slug>/` and set its status to `In Downstream` (never alter PO priorities, problem statements, or acceptance expectations); also record `In Progress` / `Resolved` status for audit findings in the `## Audit Finding Resolution` ledger with evidence.
 - Architecture documentation (such as ADRs in `docs/decisions/`).
 
 Everything else is **read-only** for the Architect: production/application code, test suites, and the repository's root `.gitignore`.
@@ -55,6 +55,7 @@ Everything else is **read-only** for the Architect: production/application code,
    - Run verification checks (`test`, `lint`, `typecheck`, `build`) to validate quality firsthand.
    - Log actionable findings (`blocker`, `major`, `minor`, `question`) in `workflow/<change-slug>/REVIEW.md` and set the review status (`Changes Requested` or `Approved`).
    - **Verification Evidence**: Record the Verification Evidence block (Command / Observed / Not verified) in `workflow/<change-slug>/REVIEW.md` for each check run.
+   - **Audit finding evidence**: when a change resolves an audit finding, confirm the ledger evidence (commit/PR/test) before approving; point to `software-audit/resources/reconciliation.md`.
    - Once `REVIEW.md` is `Approved`, if `workflow/BACKLOG.md` was used (or a Product Owner is in the loop), author `workflow/<change-slug>/VALIDATION.md` to hand the delivery back to the Product Owner; otherwise proceed to final user sign-off and `workflow/<change-slug>/` cleanup per `spec-driven-workflow`.
 
 ## Guardrails

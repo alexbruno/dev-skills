@@ -37,6 +37,7 @@ Apply the KISS-first doctrine in `code-simplification` per slice: KISS is the ma
 3. **Address Review Feedback**
    - When `workflow/<change-slug>/REVIEW.md` has open items (`blocker`, `major`, `minor`, or `question`), resolve each item in code/tests strictly as directed and update its status in `workflow/<change-slug>/REVIEW.md` (or answer questions). If any review item is unclear or conflicts with the spec or codebase, ask the Architect for clarification before implementing.
    - **Remediation**: When review flags over-engineering or unnecessary abstraction, fix the root cause (simplify, split responsibilities) rather than papering over symptoms.
+   - **Audit findings**: when a change resolves an audit finding, reference its `AUDIT-...` ID in the commit/PR and record evidence in `workflow/<change-slug>/REVIEW.md`; do not edit `workflow/BACKLOG.md` (the Architect/PO updates the ledger). See `software-audit/resources/reconciliation.md`.
 
 4. **Track Progress**
    - Keep step and task statuses (`in_progress`, `blocked`, `done`) updated in `workflow/<change-slug>/PLAN.md` and `workflow/<change-slug>/TASKS.md`.
