@@ -4,18 +4,39 @@ Curated, stack-agnostic agent skills for **spec-driven development**, **evidence
 
 > **Repository Convention**: All skills, templates, and documentation in this repository are written in **English** so they can be shared and installed universally across any codebase.
 
+## Installation
+
+Install all skills or a specific skill into any project using the `skills` CLI:
+
+```bash
+npx skills add alexbruno/dev-skills
+```
+
 ## How the Skills Work Together
 
 The repository is organized as a modular engineering system rather than disconnected prompts. Each skill owns one job (see [Skill Authoring Standard](./docs/skill-authoring.md)) and composes along the delivery lifecycle:
 
 ```mermaid
-flowchart TD
-    P["0. Product Framing (optional)\nproduct-owner"] --> A["1. Discovery & Onboarding\nenvironment-preflight · codebase-indexing · unfamiliar-stack-onboarding"]
-    A --> B["2. Spec & Planning (Architect)\narchitect · spec-driven-workflow · planning-and-task-breakdown · decision-records"]
-    B --> C["3. Incremental Build (Developer)\ndeveloper · incremental-implementation · code-simplification · systematic-debugging"]
-    C --> D["4. Verify, Review & Audit (Architect / Auditor)\nverification-and-testing · code-review · software-audit"]
-    D --> E["5. Learn & Release\nerror-to-guardrail · agent-preferences · domain-knowledge · operational-runbooks · changelog-management · npm-version-management"]
-    E -.->|"Recurring error -> permanent check"| A
+flowchart TB
+    subgraph plan["Plan & Discover"]
+        direction LR
+        P["<b>0. Product Framing</b><br/><i>(optional)</i><br/>product-owner"]
+        A["<b>1. Discovery & Onboarding</b><br/>environment-preflight<br/>codebase-indexing<br/>unfamiliar-stack-onboarding"]
+        B["<b>2. Spec & Planning</b><br/>architect<br/>spec-driven-workflow<br/>planning-and-task-breakdown<br/>decision-records"]
+        P --> A --> B
+    end
+
+    subgraph deliver["Build, Verify & Learn"]
+        direction RL
+        C["<b>3. Incremental Build</b><br/>developer<br/>incremental-implementation<br/>code-simplification<br/>systematic-debugging"]
+        D["<b>4. Verify, Review & Audit</b><br/>verification-and-testing<br/>code-review<br/>software-audit"]
+        E["<b>5. Learn & Release</b><br/>error-to-guardrail<br/>agent-preferences<br/>domain-knowledge<br/>operational-runbooks<br/>changelog-management<br/>npm-version-management"]
+        C --> D --> E
+        D -.->|"Iterate"| C
+    end
+
+    plan -->|"Scoped spec & plan"| deliver
+    deliver -.->|"Guardrails, preferences & docs"| plan
 ```
 
 - **Lean / Solo Mode (default for fast sprints)**: Start with `environment-preflight` (+ `unfamiliar-stack-onboarding` on new stacks), scope work in `workflow/<change-slug>/SPEC.md` and `PLAN.md`, build in verified slices (`incremental-implementation` + `verification-and-testing`), and convert recurring agent mistakes into deterministic checks (`error-to-guardrail`).
@@ -74,11 +95,3 @@ flowchart TD
 ## Authoring Standard
 
 All skills follow [docs/skill-authoring.md](./docs/skill-authoring.md) (one skill = one job, concise frontmatter with positive/negative triggers, context-budget discipline).
-
-## Installation
-
-Install all skills or a specific skill into any project using the `skills` CLI:
-
-```bash
-npx skills add alexbruno/dev-skills
-```
