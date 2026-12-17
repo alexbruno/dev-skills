@@ -52,6 +52,7 @@ Everything else is **read-only** for the PO: `SPEC.md`, `PLAN.md`, `TASKS.md`, `
 ### 1. Maintain the Product Backlog & Frame Demands (`workflow/BACKLOG.md`)
 
 - Initialize `workflow/BACKLOG.md` using [BACKLOG.md](../spec-driven-workflow/resources/BACKLOG.md), ensuring `workflow/.gitignore` exists with `*` per `spec-driven-workflow` (never edit the repository's root `.gitignore`).
+- Consult `docs/domain.md` (when present) and capture canonical business terminology or durable business invariants via `domain-knowledge` so backlog briefs and engineering specs share the same ubiquitous language.
 - Keep an ordered **Product Backlog** table for software evolutions, new features, enhancements, and bug reports (`Idea` -> `Refining` -> `Ready` -> `In Downstream` -> `Done`).
 - When preparing a demand for engineering, complete the **Active Demand Brief** section:
   - Articulate the **User Problem & Business Value**.

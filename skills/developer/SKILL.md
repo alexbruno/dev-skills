@@ -26,7 +26,7 @@ Apply the KISS-first doctrine in `code-simplification` per slice: KISS is the ma
 
 1. **Load Context Before Coding**
    - Read `workflow/<change-slug>/SPEC.md`, `workflow/<change-slug>/PLAN.md`, `workflow/<change-slug>/TASKS.md` (if present), and `workflow/<change-slug>/REVIEW.md` (if addressing review feedback), along with any linked evidence in `workflow/<change-slug>/assets/`.
-   - Inspect relevant project documentation, ADRs (`docs/decisions/`), codebase conventions, and active project skills — **especially `code-simplification`**.
+   - Use `codebase-indexing` (when available) to locate symbols and call paths before scanning files, and inspect relevant project docs: `AGENTS.md` (`agent-preferences`), `docs/domain.md` (`domain-knowledge`), `docs/decisions/` (`decision-records`), `docs/runbooks/` (`operational-runbooks`), and active project skills — **especially `code-simplification`**.
    - If assigned a specific task ID (e.g., `T2` in `workflow/<change-slug>/TASKS.md`), scope work strictly to that task and confirm its dependencies are `done`.
 
 2. **Execute & Verify Incrementally**

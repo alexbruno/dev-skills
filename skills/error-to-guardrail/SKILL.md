@@ -55,7 +55,7 @@ deterministic: automated check > config rule > documentation.
      Record command + output.
    - Priority 3: **document the manual check** and why automation isn't viable.
 5. **Record the guardrail**: add a one-paragraph record to the change/PR
-   description or `docs/process/DECISIONS.md`:
+   description (or commit message):
    > Guardrail added for <error class>: <priority 1|2|3> — <check command> — fails before, passes after (or catches pattern).
 
 ## Output / Verification
@@ -74,4 +74,6 @@ deterministic: automated check > config rule > documentation.
 ## References
 
 - `systematic-debugging` — root-cause debugging that may surface recurring classes.
+- `code-review` — review rounds that may surface recurring agent error classes.
+- `agent-preferences` — standing user style/workflow preferences (use instead of `error-to-guardrail` when the trigger is a user preference rather than a recurring error class).
 - `docs/skill-authoring.md` — repository skill structure and trigger standards.

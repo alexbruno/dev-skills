@@ -46,6 +46,31 @@ flowchart TB
 - **Zero Repo Pollution & One-Way References**: `workflow/` is self-ignored via a dedicated `workflow/.gitignore` (`*`), keeping local planning artifacts out of Git without modifying the repository's root `.gitignore`. Versioned files (code, ADRs, docs, commits) never link back to unversioned `workflow/` paths.
 - **Safety & Advisory Guardrails**: Skills never auto-install third-party packages, never mutate host/MCP configuration, never run destructive release/Git commands automatically, and enforce strict secret hygiene (`<REDACTED>` / placeholders) in audit reports and runbooks.
 
+### Skill Interactions & Handoffs
+
+- **Discovery → Context & Stack**:
+  - `environment-preflight` verifies local toolchains first, then hands off to `codebase-indexing` (CodeGraph + Repomix context before brute-force file scans).
+  - `environment-preflight` also points to `operational-runbooks` (existing `docs/runbooks/` quirks) and `unfamiliar-stack-onboarding` (when entering a new language or framework).
+- **Product → Architecture → Execution**:
+  - `product-owner` frames backlog value (`workflow/BACKLOG.md`) and aligns terminology with `domain-knowledge`.
+  - `architect` translates intent via `spec-driven-workflow`, `planning-and-task-breakdown`, and `decision-records`.
+  - `developer` executes slices with `incremental-implementation`, `code-simplification`, `verification-and-testing`, and `systematic-debugging`.
+- **Build → Verify → Review**:
+  - `incremental-implementation` requires fresh `verification-and-testing` evidence per slice and escalates unexpected failures to `systematic-debugging`.
+  - `code-review` evaluates diffs under `code-simplification` (KISS-first, SOLID contextual), uses `codebase-indexing` for impact/dependency checks, and requires `verification-and-testing` evidence before approval.
+- **Feedback → Durable Memory**:
+  - `systematic-debugging` and `code-review` feed recurring agent error classes into `error-to-guardrail` (automated checks first).
+  - `agent-preferences` captures standing user/team rules in `AGENTS.md`.
+  - `domain-knowledge` captures ubiquitous language and business invariants in `docs/domain.md`.
+  - `decision-records` captures hard-to-reverse architectural trade-offs in `docs/decisions/`.
+  - `operational-runbooks` captures repeatable operational procedures in `docs/runbooks/`.
+- **Delivery → Release**:
+  - Completed user-facing changes prompt `changelog-management` (`CHANGELOG.md`).
+  - For Node.js/JS/TS projects only, `changelog-management` and `npm-version-management` pair optionally so release notes are recorded before cutting an `npm version` tag.
+- **Audit → Reconciliation**:
+  - `software-audit` uses `environment-preflight`, `codebase-indexing`, `code-simplification`, and `verification-and-testing` evidence to write immutable reports in `workflow/audits/`.
+  - For bugs/regressions or recurring error classes surfaced in an audit, recommendations hand off to `systematic-debugging` and `error-to-guardrail`, while `product-owner`, `architect`, and `developer` reconcile findings with evidence in `workflow/BACKLOG.md`.
+
 ## Available Skills (21)
 
 ### Discovery & Stack Onboarding

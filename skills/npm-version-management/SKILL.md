@@ -38,6 +38,7 @@ Do **not** edit `"version"` in `package.json` and do **not** run release command
 2. Remind the user of the pre-bump checklist:
    - Clean Git working tree (`git status --porcelain` is empty; do not bypass with `--force`).
    - All tests, typechecks, and linters passing.
+   - If the project maintains a `CHANGELOG.md`, update and commit the release section first per `changelog-management` (optional; skip if no changelog is used).
    - On the designated release branch (e.g., `main`, `release/*`).
 3. Present the appropriate command for the user to run:
 

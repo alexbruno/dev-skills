@@ -104,7 +104,7 @@ Create `workflow/<change-slug>/PLAN.md` once `SPEC.md` is clear.
 - **Template**: Start from [PLAN.md](./resources/PLAN.md).
 - **Rules**:
   - Reference `SPEC.md` requirements; do not duplicate the full spec.
-  - List affected files/modules, ordered implementation steps, and a concrete verification strategy (tests, linters, manual checks).
+  - Apply `planning-and-task-breakdown` to map affected files/modules, ordered implementation steps, and a concrete verification strategy (tests, linters, manual checks), and record significant architectural trade-offs as ADRs via `decision-records`.
   - Highlight risks, migrations, or rollback considerations if applicable.
 
 ### 3. `workflow/<change-slug>/TASKS.md` — Shard Large or Parallel Work (Conditional)
@@ -125,7 +125,7 @@ Create `workflow/<change-slug>/TASKS.md` **only** when at least one of these con
 
 Create or update `workflow/<change-slug>/REVIEW.md` when a human or reviewing agent inspects the implemented changes.
 
-- **Purpose**: Centralize actionable review observations that require attention before merging.
+- **Purpose**: Centralize actionable review observations (per `code-review`) that require attention before merging.
 - **Template**: Start from [REVIEW.md](./resources/REVIEW.md).
 - **Rules**:
   - Categorize every observation by severity (`blocker`, `major`, `minor`, `question`).
@@ -146,8 +146,8 @@ Create `workflow/<change-slug>/VALIDATION.md` after `REVIEW.md` is approved when
 
 Before considering a change (`workflow/<change-slug>/`) complete:
 
-1. Every acceptance criterion in `workflow/<change-slug>/SPEC.md` is satisfied and verified by tests or explicit checks.
-2. All steps in `workflow/<change-slug>/PLAN.md` (and `workflow/<change-slug>/TASKS.md`, if used) are completed or explicitly deferred.
+1. Every acceptance criterion in `workflow/<change-slug>/SPEC.md` is satisfied with fresh verification evidence per `verification-and-testing`.
+2. All steps in `workflow/<change-slug>/PLAN.md` (and `workflow/<change-slug>/TASKS.md`, if used) are completed or explicitly deferred; for notable user-facing changes, check whether `CHANGELOG.md` should be updated per `changelog-management`.
 3. All `blocker` and `major` items in `workflow/<change-slug>/REVIEW.md` are marked `resolved` (or `wontfix` with rationale).
 4. If `workflow/<change-slug>/VALIDATION.md` is used, the Product Owner has marked it `Approved` (and updated the corresponding item status in `workflow/BACKLOG.md` to `Done`).
 5. **Ask the user for final sign-off and cleanup**: Once the plan, tasks (if any), review, and validation (if used) are complete, explicitly ask the user if everything is ready and whether the completed `workflow/<change-slug>/` artifacts can be cleaned up.

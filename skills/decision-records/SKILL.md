@@ -21,7 +21,7 @@ Create an ADR when a change involves:
 - A **cross-cutting trade-off** affecting multiple modules, services, or teams.
 - Adding or replacing a core dependency, protocol, storage engine, or integration pattern.
 
-**Skip ADRs** for routine implementation details, local refactorings, or easily reversible choices—those belong in `workflow/<change-slug>/PLAN.md` or code comments.
+**Skip ADRs** for routine implementation details, local refactorings, or easily reversible choices—those belong in `workflow/<change-slug>/PLAN.md` or code comments. Also do **not** use ADRs for standing agent/style preferences (use `agent-preferences`), domain glossaries/business invariants (use `domain-knowledge`), or operational procedures (use `operational-runbooks`).
 
 ## Storage & Naming
 

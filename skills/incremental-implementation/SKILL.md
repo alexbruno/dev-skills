@@ -30,7 +30,7 @@ For each step in `workflow/<change-slug>/PLAN.md` (or task in `workflow/<change-
 
 1. **Scope the Slice**: Pick the smallest cohesive unit that delivers testable progress toward `workflow/<change-slug>/SPEC.md`. **Prefer vertical slices that are KISS-compliant (minimal, direct) per `code-simplification`.**
 2. **Implement Minimally**: Write only the code required for this slice—**avoid speculative scaffolding for future slices (YAGNI/KISS)**. If an abstraction isn't needed *now*, don't build it.
-3. **Test & Verify Immediately**: Run targeted unit/integration tests, typecheck, and linter to confirm the slice works and introduces no regressions.
+3. **Test & Verify Immediately**: Run targeted unit/integration tests, typecheck, and linter per `verification-and-testing` (fresh evidence after the final edit) to confirm the slice works and introduces no regressions. If a check fails unexpectedly, follow `systematic-debugging` to prove the root cause before patching.
 4. **Doctrine Self-Review**: Before checkpoint, ask:
    - "Is this the simplest thing that works for this slice?"
    - "Where SOLID applies, does this slice deviate, and is there concrete harm?"

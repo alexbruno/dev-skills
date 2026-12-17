@@ -138,7 +138,7 @@ analysis. Never fabricate index results.
 - Scan repo structure, manifests (`package.json`, `go.mod`, `Cargo.toml`,
   `pyproject.toml`, `pom.xml`), CI/CD, docs, and existing tooling.
 - Identify languages, frameworks, architecture style, conventions, and available
-  linters/SAST/tests.
+  linters/SAST/tests (via `environment-preflight`, read-only — never install).
 
 ### 2. Audit Dimensions
 
@@ -172,7 +172,7 @@ full report structure per [`./resources/AUDIT.md`](./resources/AUDIT.md).
 1. Refresh/verify indexes (see *Code Intelligence*).
 2. Discover structurally with CodeGraph; scan cross-file patterns with Repomix.
 3. Read files **only for evidence** (query hits, modified files, security-critical paths).
-4. Correlate findings, reconcile with the prior audit and ledger (see `resources/reconciliation.md`), assign severity with business context, and write the report from `resources/AUDIT.md`.
+4. Correlate findings, reconcile with the prior audit and ledger (see `resources/reconciliation.md`), assign severity with business context, and write the report from `resources/AUDIT.md` — citing `verification-and-testing` evidence for executed checks, and recommending `systematic-debugging` for bugs/regressions or `error-to-guardrail` for recurring agent error classes.
 
 ## Execution Protocols
 

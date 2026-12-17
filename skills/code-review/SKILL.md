@@ -57,7 +57,7 @@ Evaluate the diff (e.g., `git diff`, staged changes, or target PR) across all **
 - **KISS overlap**: Cryptic one-liners, nested ternaries, dense chains → violations here AND Axis 1.
 
 ### Axis 5: Architecture & Maintainability
-- Does the change follow existing codebase patterns and respect module boundaries?
+- Does the change follow existing codebase patterns and respect module boundaries? (Use `codebase-indexing` when available to check callers, impact paths, and circular dependencies before brute-force searches.)
 - Does it avoid duplicated logic or unnecessary coupling?
 - **SOLID overlap**: Layer violations, circular dependencies, missing abstractions when they cause concrete harm → violations here AND Axis 2.
 
@@ -88,10 +88,10 @@ Each finding entry must include:
 
 ## 4. Verification & Sign-Off
 
-1. Run the project's verification commands (`test`, `lint`, `typecheck`, `build` as applicable) rather than relying on inspection alone.
+1. Run the project's verification commands (`test`, `lint`, `typecheck`, `build` as applicable) rather than relying on inspection alone, and record fresh proof using the `verification-and-testing` Verification Evidence format (`Command` / `Observed` / `Not verified`).
 2. Update `workflow/<change-slug>/REVIEW.md` status (`Open` | `Changes Requested` | `Approved`):
    - **Approved**: All `SPEC.md` acceptance criteria are met, checks pass, and zero `blocker` or `major` items remain `open` — **including KISS/SOLID axes**.
-   - **Changes Requested**: One or more `blocker` or `major` items remain `open`.
+   - **Changes Requested**: One or more `blocker` or `major` items remain `open`. If the same class of agent mistake recurs across review rounds, trigger `error-to-guardrail` to add the cheapest deterministic check.
 3. Follow the `spec-driven-workflow` cleanup rule: keep `workflow/<change-slug>/REVIEW.md` until validation/sign-off is complete, and only delete the completed `workflow/<change-slug>/` directory after the user confirms cleanup.
 
 ---

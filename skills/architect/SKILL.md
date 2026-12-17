@@ -36,6 +36,7 @@ Everything else is **read-only** for the Architect: production/application code,
 ## Responsibilities
 
 1. **Specification (`workflow/<change-slug>/SPEC.md`)**
+   - Load repository context using `codebase-indexing` (when available) and consult versioned project knowledge — `AGENTS.md` (`agent-preferences`), `docs/domain.md` (`domain-knowledge`), `docs/decisions/` (`decision-records`), and `docs/runbooks/` (`operational-runbooks`) — before designing.
    - Read `workflow/BACKLOG.md` (when present) to ground technical requirements in the Product Owner's problem statement, priority, and acceptance expectations, create `workflow/<change-slug>/`, and immediately link `./<change-slug>/` on that backlog item in `workflow/BACKLOG.md` (marking it `In Downstream`) so the Product Owner can jump straight to the change directory later without scanning `workflow/`.
    - Clarify requirements, scope, goals, non-goals, constraints, and testable acceptance criteria with the user (or Product Owner).
    - **Simplicity Gate**: Spec must explicitly favor simple solutions. Document any intentional complexity with justification.
