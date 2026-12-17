@@ -28,7 +28,7 @@ flowchart TB
     end
 
     subgraph deliver["Build, Verify & Learn"]
-        direction RL
+        direction LR
         C["<b>3. Incremental Build</b><br/>developer<br/>incremental-implementation<br/>code-simplification<br/>systematic-debugging"]
         D["<b>4. Verify, Review & Audit</b><br/>verification-and-testing<br/>code-review<br/>software-audit"]
         E["<b>5. Learn & Release</b><br/>error-to-guardrail<br/>agent-preferences<br/>domain-knowledge<br/>operational-runbooks<br/>changelog-management<br/>npm-version-management"]
