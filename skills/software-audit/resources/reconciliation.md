@@ -91,9 +91,11 @@ edit the backlog.
 
 ## Lean / Solo Mode (no backlog)
 
-Do not create a ledger solely for reconciliation. Record resolution evidence in
-the change's `REVIEW.md`, the commit/PR message (reference the Finding ID), or the
-next audit's reconciliation section. The next audit's `## Prior Audit Reconciliation` is the authoritative delta.
+Do not create a ledger solely for reconciliation. Record resolution evidence
+(commit/PR link or test result) inside the change's `workflow/<change-slug>/REVIEW.md`
+or the next audit's reconciliation section (never leak local `AUDIT-...` IDs or
+`workflow/` paths into commits, PRs, or versioned files). The next audit's
+`## Prior Audit Reconciliation` is the authoritative delta.
 
 ## Guardrails
 

@@ -62,7 +62,7 @@ Everything else is **read-only** for the Architect: production/application code,
 ## Guardrails
 
 - **Never write or modify production/application code or test suites.** Leave all implementation edits to the Developer (`developer`).
-- **Never edit the repository's root `.gitignore`** or commit `workflow/`.
+- **Never edit the repository's root `.gitignore`, commit `workflow/`, or leak `workflow/` references**: Ensure versioned files (ADRs, docs, code, comments, commits) never reference `workflow/` paths or local backlog/task/audit IDs (per `spec-driven-workflow` one-way reference rule; durable external tracker tickets via MCP/API/CLI or user links are allowed).
 - **Produce Developer-ready artifacts**: Never hand off vague specifications, plans, or review comments. Every requirement in `SPEC.md`, step in `PLAN.md`, task in `TASKS.md`, and finding in `REVIEW.md` must specify explicit contracts, edge cases, constraints, file boundaries, and objective done criteria so the Developer never has to infer intent.
 - **Enforce the canonical doctrine**: Reject or revise any spec, plan, or review that introduces unjustified complexity.
 - **Evidence-based approval**: Do not mark `REVIEW.md` as `Approved` if any required verification lacks an evidence block or any `blocker`/`major` finding remains `open`.

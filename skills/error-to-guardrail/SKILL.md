@@ -69,6 +69,7 @@ deterministic: automated check > config rule > documentation.
 - **Skipping priority 1**: don't jump to `AGENTS.md` if a test/lint rule can catch it.
 - **Vague error class**: "it failed" is not a class; name the specific pattern.
 - **No verification**: a guardrail without verification is not a guardrail.
+- **Leaking local `workflow/` references**: never reference `workflow/` paths or local backlog/task/audit IDs in tests, `AGENTS.md`, skills, or PR/commit records (per `spec-driven-workflow`; durable external tracker tickets via MCP/API/CLI or user links are allowed).
 - **Skill bloat**: priority 3 is last resort; prefer automated checks.
 
 ## References

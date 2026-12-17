@@ -47,7 +47,9 @@ session speaks the same domain language and respects the same business rules.
    - Ensure `AGENTS.md` includes a one-line pointer to `docs/domain.md` so
      future agent sessions discover it automatically.
    - **Never** mix domain knowledge into ADRs (`docs/decisions/`) and **never**
-     link to unversioned `workflow/` paths.
+     reference unversioned `workflow/` paths or local backlog/task IDs (when
+     traceability is helpful, link only durable external tracker tickets via
+     MCP/API/CLI or user links, per `spec-driven-workflow`).
 2. **Autonomy vs. Confirmation**:
    - **Explicit domain truth** (the user clearly defines a canonical term or
      permanent business rule): record it directly and report the exact entry

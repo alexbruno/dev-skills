@@ -51,6 +51,7 @@ Choose the slicing strategy that best fits the work — **always preferring the 
 - **No slice stacking**: Fix failing checks (tests, lint, typecheck) in the current slice before moving on. A broken slice is not a foundation.
 - **Keep diffs reviewable**: If a slice grows too large (> ~200 lines or > 3 files), split it into smaller sub-slices. Large slices hide complexity.
 - **Stay aligned with `SPEC.md`**: Do not add unrequested features while implementing a slice.
+- **No `workflow/` references in versioned files**: Never write `workflow/` paths or local backlog/task IDs into code, comments, tests, docs, or commit messages (per `spec-driven-workflow`; durable external tracker tickets via MCP/API/CLI or user links are allowed).
 - **Single responsibility per slice**: Each slice should ideally map to one logical responsibility. If a slice touches unrelated concerns, split it.
 - **Depend on abstractions within slices**: Even in a slice, prefer injecting interfaces over instantiating concretions (DIP). If the abstraction doesn't exist yet, create the minimal interface *for this slice only*.
 

@@ -68,7 +68,7 @@ The `workflow/` directory—including `workflow/.gitignore`, `workflow/assets/`,
 
 - When creating or initializing `workflow/`, ensure `workflow/.gitignore` exists and contains `*` (ignoring everything inside `workflow/`, including `workflow/.gitignore` itself). **Never modify the repository's root `.gitignore`.**
 - Never stage or commit `workflow/` or any files inside it. If `workflow/` is somehow already tracked, warn the user before untrack/cleanup operations.
-- **One-way references only**: never link to or reference `workflow/` paths from versioned repository files (code, ADRs, docs, changelogs, READMEs, or commit messages). Local `workflow/` artifacts may reference versioned files, never the reverse.
+- **One-way references only (canonical rule)**: never write any reference to `workflow/` paths, local backlog item IDs, local task IDs, or local audit IDs inside any versioned repository file — including production code, comments, tests, docs, ADRs, changelogs, `AGENTS.md`, `README.md`, or commit messages. Local `workflow/` artifacts may point to versioned files, never the reverse. When traceability is helpful in versioned files or commits, reference only durable shared sources: commits, GitHub Issues/PRs, or tickets/cards from an external project-management system (e.g., Jira, Linear, Trello) accessed via MCP, API, CLI, or user-provided links.
 
 ## Artifact Lifecycle
 

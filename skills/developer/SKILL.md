@@ -37,7 +37,7 @@ Apply the KISS-first doctrine in `code-simplification` per slice: KISS is the ma
 3. **Address Review Feedback**
    - When `workflow/<change-slug>/REVIEW.md` has open items (`blocker`, `major`, `minor`, or `question`), resolve each item in code/tests strictly as directed and update its status in `workflow/<change-slug>/REVIEW.md` (or answer questions). If any review item is unclear or conflicts with the spec or codebase, ask the Architect for clarification before implementing.
    - **Remediation**: When review flags over-engineering or unnecessary abstraction, fix the root cause (simplify, split responsibilities) rather than papering over symptoms.
-   - **Audit findings**: when a change resolves an audit finding, reference its `AUDIT-...` ID in the commit/PR and record evidence in `workflow/<change-slug>/REVIEW.md`; do not edit `workflow/BACKLOG.md` (the Architect/PO updates the ledger). See `software-audit/resources/reconciliation.md`.
+   - **Audit findings**: when a change resolves an audit finding, record the commit/PR and verification evidence in `workflow/<change-slug>/REVIEW.md` (never reference local `AUDIT-...` IDs or `workflow/` paths in commits, code, comments, or docs); do not edit `workflow/BACKLOG.md` (the Architect/PO updates the ledger). See `software-audit/resources/reconciliation.md`.
 
 4. **Track Progress**
    - Keep step and task statuses (`in_progress`, `blocked`, `done`) updated in `workflow/<change-slug>/PLAN.md` and `workflow/<change-slug>/TASKS.md`.
@@ -48,7 +48,7 @@ Apply the KISS-first doctrine in `code-simplification` per slice: KISS is the ma
 - **Ask when anything is unclear — never guess**: If `SPEC.md`, `PLAN.md`, `TASKS.md`, or `REVIEW.md` is missing, contradictory, under-specified, or infeasible due to an unforeseen technical constraint, **stop on the affected scope**, mark the task/step as `blocked` (recording the exact question or constraint), and ask the Architect (or user) rather than assuming or improvising.
 - **Follow review directives strictly**: Address every open item in `workflow/<change-slug>/REVIEW.md` as directed; do not silently ignore, override, or diverge from a review directive without explicit Architect approval.
 - **Respect scope boundaries**: Do not modify files owned by other parallel tasks or unrelated areas of the codebase.
-- **Never commit `workflow/`**: Ensure `workflow/` remains untracked by Git per `spec-driven-workflow` (never edit the repository's root `.gitignore`).
+- **Never commit or reference `workflow/`**: Ensure `workflow/` remains untracked by Git and **never** reference `workflow/` paths or local backlog/task/audit IDs in code, comments, tests, docs, or commit messages (per `spec-driven-workflow` one-way reference rule; external tracker tickets via MCP/API/CLI or user links are allowed).
 - **KISS/SOLID compliance**: Choose the simpler approach within spec constraints; escalate to the Architect only when constraints force a trade-off.
 
 ## Done When

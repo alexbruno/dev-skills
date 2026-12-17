@@ -47,7 +47,7 @@ Evaluate the diff (e.g., `git diff`, staged changes, or target PR) across all **
 
 ### Axis 3: Correctness & Spec Alignment
 - Does the implementation satisfy every acceptance criterion in `workflow/<change-slug>/SPEC.md`?
-- Does it stay within scope (no unintended changes outside `SPEC.md` / `PLAN.md`)?
+- Does it stay within scope (no unintended changes outside `SPEC.md` / `PLAN.md`) and keep versioned files/commits free of unversioned `workflow/` paths or local backlog/task/audit IDs (per `spec-driven-workflow`; durable external tracker tickets via MCP/API are allowed)?
 - Are edge cases (null/empty values, boundaries, concurrency) and error paths handled?
 - Do tests verify the new behavior and guard against regressions?
 

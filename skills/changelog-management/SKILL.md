@@ -60,7 +60,7 @@ Do **not** prompt the user or update `CHANGELOG.md` for:
 Each bullet under a category should follow these rules:
 
 - **Imperative or descriptive summary**: Begin with a capitalized verb or concise summary (e.g., `- Add support for...`, `- Fix memory leak in...`, `- Deprecate legacy auth flag...`).
-- **Link issues / PRs / contributors (if applicable)**: Append issue or PR references (e.g., `(#123)`) when known.
+- **Link durable references only (if applicable)**: Append GitHub Issue/PR numbers (e.g., `(#123)`) or external project-management tickets/cards (e.g., Jira, Linear, Trello via MCP, API, CLI, or user links) when known. **Never** reference unversioned `workflow/` paths or local backlog/task IDs in `CHANGELOG.md`.
 - **Highlight breaking changes**: Prefix breaking modifications explicitly with `**BREAKING:**` under `### Changed` or `### Removed`.
 
 ---

@@ -38,7 +38,9 @@ the user never has to repeat the same correction or working rule twice.
      extended examples/rationale, move the full catalog to `docs/conventions.md`
      and keep a short pointer in `AGENTS.md` so agents still load it.
    - **Never** mix standing preferences into ADRs (`docs/decisions/`) and
-     **never** reference unversioned `workflow/` paths.
+     **never** reference unversioned `workflow/` paths or local backlog/task
+     IDs (when traceability is helpful, link only durable external tracker
+     tickets via MCP/API/CLI or user links, per `spec-driven-workflow`).
 2. **Autonomy vs. Confirmation**:
    - **Explicit permanent intent** (clear cues such as "never…", "always…",
      "from now on…", "stop doing…", "in this project, remember to…"): record

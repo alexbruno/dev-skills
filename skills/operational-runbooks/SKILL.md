@@ -38,7 +38,10 @@ versioned runbooks under `docs/runbooks/`.
    - Keep `docs/runbooks/README.md` as a short index when more than one runbook
      exists, and ensure `AGENTS.md` includes a one-line pointer to
      `docs/runbooks/` so agents discover operational constraints before acting.
-   - **Never** link to unversioned `workflow/` paths from any runbook.
+   - **Never** reference unversioned `workflow/` paths or local backlog/task
+     IDs from any runbook (when traceability is helpful, link only durable
+     external tracker tickets via MCP/API/CLI or user links, per
+     `spec-driven-workflow`).
 2. **Actionable Runbook Structure**:
    - Keep each runbook concise and scannable with:
      - **When to use / Preconditions** — exact trigger and required access.
