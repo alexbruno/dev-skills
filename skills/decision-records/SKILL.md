@@ -26,8 +26,7 @@ Create an ADR when a change involves:
 ## Storage & Naming
 
 - Store records in `docs/decisions/` (or `docs/adr/` if the repository already uses that convention).
-- Name files sequentially with a lowercase hyphenated slug:
-  `docs/decisions/0001-short-decision-title.md`
+- Name files sequentially with a lowercase hyphenated slug: `docs/decisions/0001-short-decision-title.md`
 - Start from the template in [ADR.md](./resources/ADR.md).
 
 ## Rules

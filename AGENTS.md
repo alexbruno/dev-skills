@@ -1,103 +1,60 @@
 # AGENTS.md
 
-Instructions for coding agents working in **`dev-skills`** — a curated,
-stack-agnostic collection of modular agent skills authored in Markdown and
-installable via `npx skills add alexbruno/dev-skills`.
+Instructions for coding agents working in **`dev-skills`** — a curated, stack-agnostic collection of modular agent skills authored in Markdown and installable via `npx skills add alexbruno/dev-skills`.
 
 ## Repository Map
 
-- `skills/<name>/SKILL.md` (and optional `skills/<name>/resources/`): canonical
-  agent skills.
-- `docs/skill-authoring.md`: mandatory standard for creating, editing, and
-  verifying skills.
-- `README.md`: public installation instructions, lifecycle diagram, and skill
-  catalog (must stay in sync with `skills/*/SKILL.md`).
-- `workflow/`: local, unversioned working directory (self-ignored via
-  `workflow/.gitignore`). Never stage or commit anything inside `workflow/`.
+- `skills/<name>/SKILL.md` (and optional `skills/<name>/resources/`): canonical agent skills.
+- `docs/skill-authoring.md`: mandatory standard for creating, editing, and verifying skills.
+- `README.md`: public installation instructions, lifecycle diagram, and skill catalog (must stay in sync with `skills/*/SKILL.md`).
+- `workflow/`: local, unversioned working directory (self-ignored via `workflow/.gitignore`). Never stage or commit anything inside `workflow/`.
 
 ## Using This Repository's Skills (Dogfooding)
 
-The skills in `skills/<name>/SKILL.md` are **not only documentation being
-edited — they are also active operational tools for working on `dev-skills`
-itself**. When a task matches a skill's trigger, read and follow that skill:
+The skills in `skills/<name>/SKILL.md` are **not only documentation being edited — they are also active operational tools for working on `dev-skills` itself**. When a task matches a skill's trigger, read and follow that skill:
 
-- **Context & discovery**: `codebase-indexing` (docs-only mode: Repomix only,
-  CodeGraph `N/A`).
-- **Planning & delivery**: `spec-driven-workflow` and
-  `planning-and-task-breakdown` for multi-file or structural changes.
-- **Knowledge capture**: `agent-preferences` (update `## Agent Preferences`
-  below when the user states a standing rule), `decision-records` (ADRs in
-  `docs/decisions/`), `domain-knowledge`, `operational-runbooks`, and
-  `error-to-guardrail`.
-- **Quality & verification**: `verification-and-testing`, `code-review`, and
-  `software-audit` when reviewing or auditing the repository.
+- **Context & discovery**: `codebase-indexing` (docs-only mode: Repomix only, CodeGraph `N/A`).
+- **Planning & delivery**: `spec-driven-workflow` and `planning-and-task-breakdown` for multi-file or structural changes.
+- **Knowledge capture**: `agent-preferences` (update `## Agent Preferences` below when the user states a standing rule), `decision-records` (ADRs in `docs/decisions/`), `domain-knowledge`, `operational-runbooks`, and `error-to-guardrail`.
+- **Quality & verification**: `verification-and-testing`, `code-review`, and `software-audit` when reviewing or auditing the repository.
 
 ## Authoring & Editing Skills
 
-1. **Read `docs/skill-authoring.md` first** before creating, splitting, or
-   editing any skill or resource.
-2. **One skill, one job**: keep responsibilities focused with concrete positive
-   and negative triggers in the YAML frontmatter `description` (< 600 chars).
-3. **Context-budget discipline**: target **≤ 150 lines** per `SKILL.md` (hard
-   cap **250**). Move templates, long tables, and rulebooks into
-   `skills/<name>/resources/` and reference them inline at the step that needs
-   them.
-4. **Reference, don't repeat**: define canonical concepts once (e.g., KISS-first
-   doctrine in `code-simplification`, workflow lifecycle in
-   `spec-driven-workflow`) and point to them instead of duplicating prose.
-5. **Keep `README.md` in sync**: whenever adding, renaming, or removing a
-   skill, update the skill count (`Available Skills (N)`), the lifecycle
-   diagram, and the corresponding catalog table in `README.md`.
+1. **Read `docs/skill-authoring.md` first** before creating, splitting, or editing any skill or resource.
+2. **One skill, one job**: keep responsibilities focused with concrete positive and negative triggers in the YAML frontmatter `description` (< 600 chars).
+3. **Context-budget discipline**: target **≤ 150 lines** per `SKILL.md` (hard cap **250**). Move templates, long tables, and rulebooks into `skills/<name>/resources/` and reference them inline at the step that needs them.
+4. **Reference, don't repeat**: define canonical concepts once (e.g., KISS-first doctrine in `code-simplification`, workflow lifecycle in `spec-driven-workflow`) and point to them instead of duplicating prose.
+5. **Keep `README.md` in sync**: whenever adding, renaming, or removing a skill, update the skill count (`Available Skills (N)`), the lifecycle diagram, and the corresponding catalog table in `README.md`.
 
 ## Version Control & Reference Hygiene
 
-- **One-way references only**: never link to or reference unversioned
-  `workflow/` paths or local backlog item IDs from any versioned file (skills,
-  docs, ADRs, `README.md`, `AGENTS.md`, or commit messages). Local `workflow/`
-  artifacts may point to versioned files, never the reverse.
-- **No secrets or local paths**: never commit credentials, tokens, PII, or
-  machine-specific absolute paths.
-- **No auto-installs or host mutations**: never install third-party packages
-  automatically or modify host/MCP configurations on the user's behalf; guide
-  the user with official documentation when a required tool is missing.
+- **One-way references only**: never link to or reference unversioned `workflow/` paths or local backlog item IDs from any versioned file (skills, docs, ADRs, `README.md`, `AGENTS.md`, or commit messages). Local `workflow/` artifacts may point to versioned files, never the reverse.
+- **No secrets or local paths**: never commit credentials, tokens, PII, or machine-specific absolute paths.
+- **No auto-installs or host mutations**: never install third-party packages automatically or modify host/MCP configurations on the user's behalf; guide the user with official documentation when a required tool is missing.
 
 ## Codebase Indexing (Docs-Only Mode)
 
 This repository is **docs-only** (Markdown files, no supported source code):
 
-- **CodeGraph**: `N/A`. Skip CodeGraph entirely and do **not** create
-  `.codegraph/`.
-- **Repomix**: primary local context index at `repomix-output.md` (gitignored
-  in `.gitignore`). Use it for fast cross-skill overview and pattern searches,
-  and refresh it after significant skill additions, renames, or structural
-  changes using the pre-installed `repomix` binary:
+- **CodeGraph**: `N/A`. Skip CodeGraph entirely and do **not** create `.codegraph/`.
+- **Repomix**: primary local context index at `repomix-output.md` (gitignored in `.gitignore`). Use it for fast cross-skill overview and pattern searches, and refresh it after significant skill additions, renames, or structural changes using the pre-installed `repomix` binary:
   ```bash
   repomix --style markdown -o repomix-output.md
   ```
-  If `repomix` is not installed, do not install it or download via `npx` —
-  explain the value of having it installed, point the user to
-  `https://repomix.com/`, and fall back to plain file reads.
+  If `repomix` is not installed, do not install it or download via `npx` — explain the value of having it installed, point the user to `https://repomix.com/`, and fall back to plain file reads.
 
 ## Verification Checklist
 
 Before claiming any skill or documentation change is complete, verify:
 
-- [ ] Every edited `SKILL.md` passes the §9 checks in `docs/skill-authoring.md`
-      (`name` matches directory, English frontmatter, resolving relative links,
-      within line budget, purpose + trigger + verification sections).
-- [ ] The documented skill count in `README.md` matches
-      `ls -1 skills/*/SKILL.md | wc -l`.
-- [ ] Zero unversioned `workflow/` paths or local backlog IDs appear in tracked
-      files.
-- [ ] `repomix-output.md` is refreshed when significant skill or structure
-      changes were made (and remains ignored by Git).
+- [ ] Every edited `SKILL.md` passes the §9 checks in `docs/skill-authoring.md` (`name` matches directory, English frontmatter, resolving relative links, within line budget, purpose + trigger + verification sections).
+- [ ] The documented skill count in `README.md` matches `ls -1 skills/*/SKILL.md | wc -l`.
+- [ ] Zero unversioned `workflow/` paths or local backlog IDs appear in tracked files.
+- [ ] `repomix-output.md` is refreshed when significant skill or structure changes were made (and remains ignored by Git).
 
 ## Agent Preferences
 
-- Write all repository files (skills, templates, docs, `README.md`,
-  `AGENTS.md`) and commit messages in **English**.
-- Use Conventional Commits (e.g., `feat(skills): ...`, `docs(readme): ...`,
-  `refactor(skills): ...`, `chore: ...`) without local backlog IDs or
-  `workflow/` references.
-- When updating the `README.md` lifecycle diagram, keep `Plan & Discover` above
-  `Build, Verify & Learn` and render both subgraphs left-to-right.
+- Write all repository files (skills, templates, docs, `README.md`, `AGENTS.md`) and commit messages in **English**.
+- Use Conventional Commits (e.g., `feat(skills): ...`, `docs(readme): ...`, `refactor(skills): ...`, `chore: ...`) without local backlog IDs or `workflow/` references.
+- When updating the `README.md` lifecycle diagram, keep `Plan & Discover` above `Build, Verify & Learn` and render both subgraphs left-to-right.
+- Write Markdown prose (paragraphs, list items, blockquotes) as unwrapped single lines without hard column wrapping; preserve line breaks only for YAML frontmatter, code blocks, tables, and distinct metadata lines.

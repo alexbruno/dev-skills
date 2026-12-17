@@ -67,8 +67,7 @@ Store screenshots (including annotated captures), mockups, or supporting files i
 
 ## Audit Finding Resolution
 
-> Live source of truth for audit finding status when this backlog is in use.
-> Audit reports stay immutable; see `software-audit/resources/reconciliation.md`.
+> Live source of truth for audit finding status when this backlog is in use. Audit reports stay immutable; see `software-audit/resources/reconciliation.md`.
 
 | Finding ID | Audit | Severity | Status | Evidence / Backlog Item | Owner | Updated |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

@@ -8,10 +8,7 @@
 > **Scope**: <Full Repo | Change: workflow/<slug> | Artifact: SPEC.md/PLAN.md/etc.>
 > **Workflow Phase**: <Backlog | Spec | Plan | Tasks | Implement | Review | Validation | Continuous>
 
-> **Immutability**: this file is a point-in-time snapshot. Never edit it after
-> creation. Live finding resolution is tracked in `workflow/BACKLOG.md`
-> (`## Audit Finding Resolution`) or lean-mode evidence, per
-> `./reconciliation.md`.
+> **Immutability**: this file is a point-in-time snapshot. Never edit it after creation. Live finding resolution is tracked in `workflow/BACKLOG.md` (`## Audit Finding Resolution`) or lean-mode evidence, per `./reconciliation.md`.
 
 ---
 
@@ -46,8 +43,7 @@
 
 ## Prior Audit Reconciliation
 
-> Required when a prior audit of this scope exists. Select the prior report per
-> `./reconciliation.md`; never edit it.
+> Required when a prior audit of this scope exists. Select the prior report per `./reconciliation.md`; never edit it.
 
 | Prior Finding | Prior Severity | Current State | Evidence | Current Finding |
 |---|---|---|---|---|
@@ -59,10 +55,7 @@ If no prior audit exists: `No prior audit of this scope — this report is the b
 
 ## Findings by Dimension
 
-> **Observed State**: `Open` (first observation), `Recurring` (still present from
-> a prior audit), or `Regression` (previously resolved). Add
-> `- **Prior Finding**: AUDIT-<YYYYMMDD>-<NNN>` for the latter two. Never use
-> post-audit lifecycle statuses here — they live in the backlog ledger.
+> **Observed State**: `Open` (first observation), `Recurring` (still present from a prior audit), or `Regression` (previously resolved). Add `- **Prior Finding**: AUDIT-<YYYYMMDD>-<NNN>` for the latter two. Never use post-audit lifecycle statuses here — they live in the backlog ledger.
 
 ### 🔴 Critical Findings
 
@@ -170,8 +163,7 @@ If no prior audit exists: `No prior audit of this scope — this report is the b
 
 ## Static Analysis & Code Quality Findings (Sonar/Lint-Style)
 
-> This section captures automated-tool-equivalent findings from manual code examination.
-> Each entry mirrors a rule violation that a linter/SAST would flag.
+> This section captures automated-tool-equivalent findings from manual code examination. Each entry mirrors a rule violation that a linter/SAST would flag.
 
 | Rule ID | Rule Name | Location | Severity | Message | Snippet |
 |---------|-----------|----------|----------|---------|---------|

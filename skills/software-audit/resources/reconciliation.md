@@ -1,8 +1,6 @@
 # Audit Finding Reconciliation
 
-Canonical policy for keeping `software-audit` reports immutable while tracking
-finding resolution over time. Applies to findings in `workflow/audits/` reports.
-It does not change `REVIEW.md` findings (`code-review`) or ADR immutability.
+Canonical policy for keeping `software-audit` reports immutable while tracking finding resolution over time. Applies to findings in `workflow/audits/` reports. It does not change `REVIEW.md` findings (`code-review`) or ADR immutability.
 
 ## Layers and Ownership
 
@@ -12,8 +10,7 @@ It does not change `REVIEW.md` findings (`code-review`) or ADR immutability.
 | Live resolution | `workflow/BACKLOG.md` → `## Audit Finding Resolution` | Current status of each actionable finding | Mutable ledger |
 | Lean fallback (no backlog) | `REVIEW.md`, commit/PR message, next audit | Resolution evidence | Append-only evidence |
 
-Never move live status into an audit report, and never edit a prior report to
-reflect a fix.
+Never move live status into an audit report, and never edit a prior report to reflect a fix.
 
 ## Observed State (inside an audit report)
 
@@ -25,25 +22,18 @@ Every actionable finding records only its state at audit time:
 | `Recurring` | Observed again; a prior audit reported it and no resolution evidence exists. |
 | `Regression` | Observed again after a prior audit or ledger entry recorded it as `Resolved`. |
 
-Add `Prior Finding: AUDIT-<YYYYMMDD>-<NNN>` for `Recurring` and `Regression`.
-Do **not** use `In Progress`, `Resolved`, `WontFix`, or `Deferred` in a report.
-Informational findings have no `Observed State`; ledger them only if promoted to
-actionable work.
+Add `Prior Finding: AUDIT-<YYYYMMDD>-<NNN>` for `Recurring` and `Regression`. Do **not** use `In Progress`, `Resolved`, `WontFix`, or `Deferred` in a report. Informational findings have no `Observed State`; ledger them only if promoted to actionable work.
 
 ## Selecting the Prior Audit
 
 1. Use the most recent report in `workflow/audits/` whose `<scope-slug>` matches.
-2. If none matches, use the most recent broader report that covers this scope
-   (for example, `full-repo` for a change-scoped audit).
+2. If none matches, use the most recent broader report that covers this scope (for example, `full-repo` for a change-scoped audit).
 3. Record which prior report(s) were consulted in the reconciliation section.
 4. If no prior audit exists, state: `No prior audit of this scope — this report is the baseline.`
 
 ## Prior Audit Reconciliation (inside a follow-up report)
 
-Add `## Prior Audit Reconciliation` after `## Context & Scope`. One row per
-actionable finding from the selected prior report, plus any ledger entry still
-`Open`/`In Progress` that is absent from that report (older findings stay live).
-Compare against the ledger and evidence, never against guesswork.
+Add `## Prior Audit Reconciliation` after `## Context & Scope`. One row per actionable finding from the selected prior report, plus any ledger entry still `Open`/`In Progress` that is absent from that report (older findings stay live). Compare against the ledger and evidence, never against guesswork.
 
 | Prior Finding | Prior Severity | Current State | Evidence | Current Finding |
 |---|---|---|---|---|
@@ -64,8 +54,7 @@ Absence of a finding is not proof of a fix. `Resolved` requires evidence.
 
 ## Live Resolution Ledger (`workflow/BACKLOG.md`)
 
-When `workflow/BACKLOG.md` exists, it is the single source of truth for current
-finding status. Add:
+When `workflow/BACKLOG.md` exists, it is the single source of truth for current finding status. Add:
 
 ```markdown
 ## Audit Finding Resolution
@@ -79,23 +68,14 @@ finding status. Add:
 - `Resolved` requires evidence (commit/PR, test, or `REVIEW.md` link).
 - `WontFix` is a Product Owner risk-acceptance decision with a one-line rationale.
 - `Deferred` requires a Product Owner revisit trigger or date.
-- Actionable findings may be promoted to a Product Backlog row; link the row ID in
-  `Evidence / Backlog Item`. The ledger still owns the finding's resolution.
-- One row per actionable finding; informational findings are not listed unless
-  promoted.
+- Actionable findings may be promoted to a Product Backlog row; link the row ID in `Evidence / Backlog Item`. The ledger still owns the finding's resolution.
+- One row per actionable finding; informational findings are not listed unless promoted.
 
-**Who records**: Product Owner records `WontFix`/`Deferred` and priority;
-Architect records `Open` → `In Progress` → `Resolved` with evidence; the
-Developer supplies evidence through commits, PRs, or `REVIEW.md` and does not
-edit the backlog.
+**Who records**: Product Owner records `WontFix`/`Deferred` and priority; Architect records `Open` → `In Progress` → `Resolved` with evidence; the Developer supplies evidence through commits, PRs, or `REVIEW.md` and does not edit the backlog.
 
 ## Lean / Solo Mode (no backlog)
 
-Do not create a ledger solely for reconciliation. Record resolution evidence
-(commit/PR link or test result) inside the change's `workflow/<change-slug>/REVIEW.md`
-or the next audit's reconciliation section (never leak local `AUDIT-...` IDs or
-`workflow/` paths into commits, PRs, or versioned files). The next audit's
-`## Prior Audit Reconciliation` is the authoritative delta.
+Do not create a ledger solely for reconciliation. Record resolution evidence (commit/PR link or test result) inside the change's `workflow/<change-slug>/REVIEW.md` or the next audit's reconciliation section (never leak local `AUDIT-...` IDs or `workflow/` paths into commits, PRs, or versioned files). The next audit's `## Prior Audit Reconciliation` is the authoritative delta.
 
 ## Guardrails
 

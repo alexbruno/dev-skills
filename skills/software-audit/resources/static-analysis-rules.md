@@ -1,17 +1,12 @@
 # Static Analysis Rules (Sonar/Lint-Style)
 
-> Loaded by `software-audit` for **implementation** and **comprehensive** audits
-> only. The auditor emulates a high-quality static analyzer (SonarQube, ESLint,
-> CodeQL, Semgrep) while applying human architectural judgment.
+> Loaded by `software-audit` for **implementation** and **comprehensive** audits only. The auditor emulates a high-quality static analyzer (SonarQube, ESLint, CodeQL, Semgrep) while applying human architectural judgment.
 
 ## Examination Scope
 
-- **All production source files** in the audit scope (exclude generated, vendor,
-  and test files unless explicitly included).
-- **Configuration files** (TSConfig, ESLint, Prettier, Dockerfile, CI/CD, k8s
-  manifests, Terraform).
-- **Dependency manifests** (`package.json`, `go.mod`, `pom.xml`, `Cargo.toml`,
-  `requirements.txt`, `pyproject.toml`).
+- **All production source files** in the audit scope (exclude generated, vendor, and test files unless explicitly included).
+- **Configuration files** (TSConfig, ESLint, Prettier, Dockerfile, CI/CD, k8s manifests, Terraform).
+- **Dependency manifests** (`package.json`, `go.mod`, `pom.xml`, `Cargo.toml`, `requirements.txt`, `pyproject.toml`).
 - **Infrastructure-as-Code** files.
 
 ## 1. Security Vulnerabilities (OWASP Top 10 / CWE/SANS 25)
@@ -78,8 +73,7 @@
 
 ## 5. Architecture & Design (SOLID Mapping)
 
-> SOLID is a **contextual heuristic**. Flag a principle only when the violation
-> causes concrete harm; do not force OOP abstractions onto idiomatic code.
+> SOLID is a **contextual heuristic**. Flag a principle only when the violation causes concrete harm; do not force OOP abstractions onto idiomatic code.
 
 | Category | What to Detect | Principle |
 |---|---|---|
@@ -146,9 +140,7 @@
 | **Rust** | Clippy, `cargo audit`, `cargo deny`, Rudra |
 | **Multi-language** | SonarQube rules, CodeQL queries, Semgrep Registry, OWASP Code Pulse |
 
-**Agent directive**: when examining code in a specific language, **mentally apply**
-the strict/recommended rule sets for that ecosystem. Flag violations even if no
-linter is configured in the project.
+**Agent directive**: when examining code in a specific language, **mentally apply** the strict/recommended rule sets for that ecosystem. Flag violations even if no linter is configured in the project.
 
 ## Output Requirements for Code Examination Findings
 
@@ -171,10 +163,8 @@ linter is configured in the project.
 
 ## Sampling Strategy for Large Codebases (> 500 files)
 
-- **100% CodeGraph queries**: architecture, security call chains, cycles, dead
-  code, impact analysis, KISS/SOLID structural queries.
+- **100% CodeGraph queries**: architecture, security call chains, cycles, dead code, impact analysis, KISS/SOLID structural queries.
 - **100% Repomix scan**: full-pattern search across the snapshot.
-- **100% file reads**: security-critical paths, modified files in scope,
-  config/CI/CD/infra files.
+- **100% file reads**: security-critical paths, modified files in scope, config/CI/CD/infra files.
 - **Targeted reads**: files surfaced by CodeGraph/Repomix — not random sampling.
 - **Full automated scan**: SAST, linters, SCA on 100%; the auditor reviews output.

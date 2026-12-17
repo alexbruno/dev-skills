@@ -1,15 +1,11 @@
 # Skill Authoring Standard
 
-> Applies to every `skills/<name>/SKILL.md` and its `resources/`.
-> This is a repository standard, not an agent skill. It is referenced by
-> `spec-driven-workflow` when editing skills and verified against the checks in §9.
+> Applies to every `skills/<name>/SKILL.md` and its `resources/`. This is a repository standard, not an agent skill. It is referenced by `spec-driven-workflow` when editing skills and verified against the checks in §9.
 
 ## 1. One Skill, One Job
 
 - A skill owns exactly one responsibility.
-- If the description joins two **unrelated** jobs, split the skill. A single job
-  may legitimately contain "and": "readability, clarity, and directness" is one
-  responsibility; "author skills and run audits" is two.
+- If the description joins two **unrelated** jobs, split the skill. A single job may legitimately contain "and": "readability, clarity, and directness" is one responsibility; "author skills and run audits" is two.
 - If two triggers produce different workflows, split.
 - Resources belong to their skill; they are not separate skills.
 
@@ -30,8 +26,7 @@ Rules:
 
 - `name` is kebab-case and matches the directory exactly.
 - `description` is English, 1-2 sentences, with a concrete trigger.
-- Add a **negative trigger** when over-activation is likely (e.g., "Do not use
-  for typo-only edits").
+- Add a **negative trigger** when over-activation is likely (e.g., "Do not use for typo-only edits").
 - Keep it under ~600 characters; never exceed the platform limit.
 - No extra fields unless the target platform requires them.
 
@@ -39,17 +34,12 @@ Rules:
 
 - `SKILL.md`: target **≤ 150 lines**, hard cap **250**.
 - Move templates, rulebooks, long tables, and examples to `resources/`.
-- The core must be self-sufficient to **decide and start**: purpose, trigger,
-  ordered steps, and done criteria.
-- A step that depends on a resource names it at that step ("Read
-  `resources/x.md` before …"). A resource mentioned only in an appendix is a
-  resource the agent will skip.
+- The core must be self-sufficient to **decide and start**: purpose, trigger, ordered steps, and done criteria.
+- A step that depends on a resource names it at that step ("Read `resources/x.md` before …"). A resource mentioned only in an appendix is a resource the agent will skip.
 - No essential decision may depend on a resource the core does not name.
 - If a skill exceeds the cap, move content to `resources/` or split the skill.
 
-> **Known exceptions**: `software-audit` and `spec-driven-workflow` are above
-> the 150-line target (documented warnings) while remaining under the 250-line
-> hard cap.
+> **Known exceptions**: `software-audit` and `spec-driven-workflow` are above the 150-line target (documented warnings) while remaining under the 250-line hard cap.
 
 ## 4. Structure
 
@@ -61,25 +51,16 @@ Use the sections that fit the skill; omit empty ones.
 4. **Workflow** — ordered steps.
 5. **Output / verification** — what "done" looks like.
 6. **Guardrails / anti-patterns** — what not to do.
-7. **References** — canonical skills and resources (an index; a step that
-   depends on a resource must still name it inline, per §3).
+7. **References** — canonical skills and resources (an index; a step that depends on a resource must still name it inline, per §3).
 
 ## 5. Reference, Don't Repeat
 
 - Define a concept **once**, in its canonical skill.
-- Other skills point to it using the canonical vocabulary:
-  "Apply the KISS-first doctrine in `code-simplification`: KISS is the master
-  philosophy, SOLID is a contextual heuristic for object-oriented design, and
-  KISS/YAGNI win ties."
-- Cross-skill references are for **canonical concepts** (doctrine, workflow
-  phases, review criteria). They assume the full skill set is installed.
-- When a skill may also be used standalone, keep a **one-line operational
-  summary** and label it as a summary; the canonical definition still lives in
-  exactly one place.
-- **Resources travel with their skill; cross-skill references do not.** For
-  procedures that must always be available, prefer the skill's own `resources/`.
-- Do not restate the five SOLID principles, the same checklist, or the same
-  table in multiple skills.
+- Other skills point to it using the canonical vocabulary: "Apply the KISS-first doctrine in `code-simplification`: KISS is the master philosophy, SOLID is a contextual heuristic for object-oriented design, and KISS/YAGNI win ties."
+- Cross-skill references are for **canonical concepts** (doctrine, workflow phases, review criteria). They assume the full skill set is installed.
+- When a skill may also be used standalone, keep a **one-line operational summary** and label it as a summary; the canonical definition still lives in exactly one place.
+- **Resources travel with their skill; cross-skill references do not.** For procedures that must always be available, prefer the skill's own `resources/`.
+- Do not restate the five SOLID principles, the same checklist, or the same table in multiple skills.
 - Use backticks for skill names and relative links for resources.
 
 ## 6. Language & Tone
@@ -87,18 +68,15 @@ Use the sections that fit the skill; omit empty ones.
 - **English** (repository convention).
 - Imperative, direct, evidence-based.
 - Avoid absolute claims ("inevitably", "always") unless true by construction.
-- Avoid "credential theater": name a standard only if the skill uses it
-  operationally.
-- No secrets, credentials, absolute local paths, or client/proprietary
-  references.
+- Avoid "credential theater": name a standard only if the skill uses it operationally.
+- No secrets, credentials, absolute local paths, or client/proprietary references.
 
 ## 7. Triggers
 
 - The `description` is the activation mechanism.
 - Name the task, artifact, or symptom — not "any project".
 - Prefer a narrow trigger plus a negative trigger over a broad claim.
-- Test the description against a real task: would a reasonable agent activate
-  it here?
+- Test the description against a real task: would a reasonable agent activate it here?
 
 ## 8. Resources
 
@@ -113,24 +91,14 @@ Verify every skill change against these structural checks:
 
 - [ ] `name` matches the directory.
 - [ ] `description` is present, English, and within the length limit.
-- [ ] All relative links resolve. The checker ignores template placeholders
-  (`<...>`, `XXXX-*`) and context-relative examples.
+- [ ] All relative links resolve. The checker ignores template placeholders (`<...>`, `XXXX-*`) and context-relative examples.
 - [ ] `SKILL.md` is ≤ 150 lines (warn) and ≤ 250 (fail).
-- [ ] A non-canonical skill does **not** define two or more of
-  `SRP/OCP/LSP/ISP/DIP` or restate a principle's definition; pointers to
-  `code-simplification` are allowed and expected.
-- [ ] Documented counts match their declared source: the number of skills comes
-  from `skills/*/SKILL.md`, the nine dimensions from
-  `skills/software-audit/resources/audit-dimensions.md`, and the
-  README matches both.
+- [ ] A non-canonical skill does **not** define two or more of `SRP/OCP/LSP/ISP/DIP` or restate a principle's definition; pointers to `code-simplification` are allowed and expected.
+- [ ] Documented counts match their declared source: the number of skills comes from `skills/*/SKILL.md`, the nine dimensions from `skills/software-audit/resources/audit-dimensions.md`, and the README matches both.
 - [ ] No secrets, absolute local paths, or proprietary references.
-- [ ] The skill has a purpose paragraph, a trigger (a "When to use/apply/create"
-  section, or a `description` containing a concrete "Use when..." clause), and a
-  verification/output section. The rest of §4 is advisory.
+- [ ] The skill has a purpose paragraph, a trigger (a "When to use/apply/create" section, or a `description` containing a concrete "Use when..." clause), and a verification/output section. The rest of §4 is advisory.
 
-> **Ratchet**: a new violation fails the check; an existing violation is a
-> warning until that skill is edited. Every edited skill must meet the minimum
-> in the same change, and the committed baseline may only shrink.
+> **Ratchet**: a new violation fails the check; an existing violation is a warning until that skill is edited. Every edited skill must meet the minimum in the same change, and the committed baseline may only shrink.
 
 ## 10. Anti-Patterns
 
