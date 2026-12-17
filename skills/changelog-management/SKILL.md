@@ -81,3 +81,11 @@ When cutting a release (e.g., from `Unreleased` to `v1.2.0`):
    - If the repository uses GitHub/GitLab tag comparisons, update or append diff links at the bottom of `CHANGELOG.md` (e.g., `[Unreleased]: https://github.com/org/repo/compare/v1.2.0...HEAD`).
 4. **Version Tagging (Stack-Dependent, Optional)**:
    - Follow the project's native release/versioning workflow. If the repository is a Node.js/JS/TS project with `package.json`, refer to `npm-version-management` (advisory-only `npm version` policy — never manually edit `"version"` in `package.json`); for any other stack, ignore `npm-version-management` and use that ecosystem's standard tagging flow.
+
+## Verification
+
+Before completing a changelog or release task:
+- Keep entries under `[Unreleased]` until a release is cut.
+- Use only the standard categories and omit empty categories.
+- Confirm every entry describes a user-visible or contributor-visible impact.
+- For a release, verify the section move, SemVer level, date, and optional comparison links.

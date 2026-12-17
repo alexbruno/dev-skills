@@ -50,3 +50,10 @@ Find and prove the **root cause** before changing any production code. Never gue
 - **Speculative fixes**: Editing code before you can explain *why* it failed.
 
 > **Recurring error classes**: if the root cause is a recurring agent error class (same API/command/check/convention), follow `error-to-guardrail` to add the cheapest deterministic guardrail.
+
+## Verification
+
+Before completing a debugging task:
+- Capture the failing reproduction and the confirmed root-cause evidence.
+- Verify the regression test fails before the fix and passes after the fix.
+- Run the relevant broader test suite and report any check that remains unverified.

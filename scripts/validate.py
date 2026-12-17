@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT.joinpath("skills")
 README_PATH = ROOT.joinpath("README.md")
+CHANGELOG_PATH = ROOT.joinpath("CHANGELOG.md")
 DOCS_DIR = ROOT.joinpath("docs")
 AGENTS_PATH = ROOT.joinpath("AGENTS.md")
 
@@ -98,7 +99,10 @@ def strip_fenced_code(text: str) -> str:
 
 def check_relative_links(md_path: Path, errors: list[str]) -> None:
     text = strip_fenced_code(md_path.read_text(encoding="utf-8"))
-    rel_file = md_path.relative_to(ROOT).as_posix()
+    try:
+        rel_file = md_path.relative_to(ROOT).as_posix()
+    except ValueError:
+        rel_file = md_path.as_posix()
     for raw_target in LINK_RE.findall(text):
         target = raw_target.strip().split()[0]
         if (
@@ -117,7 +121,10 @@ def check_relative_links(md_path: Path, errors: list[str]) -> None:
 
 def check_hygiene(md_path: Path, errors: list[str]) -> None:
     text = md_path.read_text(encoding="utf-8")
-    rel_file = md_path.relative_to(ROOT).as_posix()
+    try:
+        rel_file = md_path.relative_to(ROOT).as_posix()
+    except ValueError:
+        rel_file = md_path.as_posix()
     for label, pattern in SECRET_PATTERNS:
         if pattern.search(text):
             errors.append(f"{rel_file}: potential secret detected ({label})")
@@ -225,6 +232,11 @@ def main() -> int:
         action="store_true",
         help="Also run local 'uvx snyk-agent-scan@latest inspect ./skills/' (no SNYK_TOKEN required).",
     )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Treat authoring warnings as validation failures.",
+    )
     args = parser.parse_args()
 
     errors: list[str] = []
@@ -236,7 +248,7 @@ def main() -> int:
     md_files = sorted(
         [p for p in SKILLS_DIR.rglob("*.md") if "system" not in p.relative_to(SKILLS_DIR).parts]
         + list(DOCS_DIR.rglob("*.md"))
-        + [README_PATH, AGENTS_PATH]
+        + [README_PATH, CHANGELOG_PATH, AGENTS_PATH]
     )
     for md_path in md_files:
         check_relative_links(md_path, errors)
@@ -253,6 +265,9 @@ def main() -> int:
 
     if errors:
         print(f"\nFAILED with {len(errors)} error(s) and {len(warnings)} warning(s).")
+        return 1
+    if args.strict and warnings:
+        print(f"\nFAILED in strict mode with {len(warnings)} warning(s).")
         return 1
 
     print(f"\nPASSED with 0 errors and {len(warnings)} warning(s).")

@@ -64,3 +64,10 @@ Categorize each required tool into one of three states:
 > - **Codebase context**: once the toolchain is verified, run `codebase-indexing` to build or sync local CodeGraph/Repomix context before scanning files.
 > - **Operational constraints**: inspect `docs/runbooks/` (if present) for known environment quirks, and record newly confirmed setup workarounds via `operational-runbooks`.
 > - **Unfamiliar stack**: if the project uses a language/framework/runtime you don't know idiomatically, follow `unfamiliar-stack-onboarding` to learn the local conventions before writing abstractions.
+
+## Verification
+
+Before completing the preflight:
+- Report ready, caveat, and missing tools separately.
+- Name the exact command or local path used for each probe.
+- State whether the current task is blocked or can proceed with verification deferred.
