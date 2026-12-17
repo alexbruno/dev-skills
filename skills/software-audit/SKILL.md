@@ -32,8 +32,8 @@ This skill extends `spec-driven-workflow` as a cross-cutting quality gate. Apply
 
 ## Collaboration
 
-- **Product Owner**: audit backlog clarity, risk, DoR, and value validation.
-- **Architect / Developer**: audit specs, plans, threat coverage, tests, rollback, and review resolution.
+- **Product Owner** (`product-owner`): audit backlog clarity, risk, DoR, and value validation.
+- **Architect / Developer** (`architect`, `developer`): audit specs, plans, threat coverage, tests, rollback, and review resolution.
 - **Parallel work**: check scope isolation, shared dependencies, and architectural consistency.
 
 ## Code Intelligence (CodeGraph + Repomix)
@@ -76,7 +76,7 @@ KISS/SOLID are contextual heuristics; grade a deviation by concrete harm (testab
 | Severity | Definition | Response |
 |---|---|---|
 | **Critical** | Active exploit, data loss, outage, or compliance violation | Block release |
-| **High** | Realistic exploit or critical bug/SLO risk | Resolve before merge |
+| **High** | Realistic exploit, major architectural violation, critical bug, SLO risk, or **material** KISS/SOLID harm | Resolve before merge |
 | **Medium** | Maintainability debt or missing critical-path coverage | Track within one sprint |
 | **Low** | Minor readability, style, docs, or optimization issue | Best effort |
 | **Informational** | Observation or future-proofing note | Awareness |
@@ -100,7 +100,7 @@ Every finding MUST include: `ID` (`AUDIT-<YYYYMMDD>-<NNN>`), `Location`, `Dimens
 
 ## Tooling
 
-Orchestrate code intelligence, SAST, SCA, secret, test, and static-analysis tools. Use them to verify evidence and coverage; never replace auditor judgment with tool output.
+Orchestrate code intelligence (CodeGraph, Repomix), SAST (Semgrep, CodeQL, SonarQube), SCA (Dependabot, Renovate, Syft/Grype), secrets (TruffleHog, GitLeaks), and test/static-analysis tools (Vitest/Jest, pytest, Go test, tsc, Clippy, Ruff). Use them to verify evidence and coverage; never replace auditor judgment with tool output.
 
 ## Static Analysis
 

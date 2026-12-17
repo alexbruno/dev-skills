@@ -39,8 +39,6 @@ Rules:
 - No essential decision may depend on a resource the core does not name.
 - If a skill exceeds the cap, move content to `resources/` or split the skill.
 
-> **Known exceptions**: `software-audit` and `spec-driven-workflow` are above the 150-line target (documented warnings) while remaining under the 250-line hard cap.
-
 ## 4. Structure
 
 Use the sections that fit the skill; omit empty ones.

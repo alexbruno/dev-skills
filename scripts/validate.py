@@ -245,10 +245,16 @@ def main() -> int:
     skill_names = validate_skills(errors, warnings)
     validate_readme(skill_names, errors)
 
+    root_docs = [README_PATH, AGENTS_PATH]
+    if CHANGELOG_PATH.exists():
+        root_docs.append(CHANGELOG_PATH)
+    else:
+        errors.append("CHANGELOG.md: missing root changelog")
+
     md_files = sorted(
         [p for p in SKILLS_DIR.rglob("*.md") if "system" not in p.relative_to(SKILLS_DIR).parts]
         + list(DOCS_DIR.rglob("*.md"))
-        + [README_PATH, CHANGELOG_PATH, AGENTS_PATH]
+        + root_docs
     )
     for md_path in md_files:
         check_relative_links(md_path, errors)

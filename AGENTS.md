@@ -7,6 +7,8 @@ Instructions for coding agents working in **`dev-skills`** — a curated, stack-
 - `skills/<name>/SKILL.md` (and optional `skills/<name>/resources/`): canonical agent skills.
 - `docs/skill-authoring.md`: mandatory standard for creating, editing, and verifying skills.
 - `README.md`: public installation instructions, lifecycle diagram, and skill catalog (must stay in sync with `skills/*/SKILL.md`).
+- `CHANGELOG.md`: Keep a Changelog / SemVer history of notable repository changes.
+- `scripts/validate.py` & `scripts/test_validate.py`: deterministic validator and unit tests enforcing `docs/skill-authoring.md` §9.
 - `workflow/`: local, unversioned working directory (self-ignored via `workflow/.gitignore`). Never stage or commit anything inside `workflow/`.
 
 ## Using This Repository's Skills (Dogfooding)
@@ -47,14 +49,14 @@ This repository is **docs-only** (Markdown files, no supported source code):
 
 All skills are validated locally and in CI (`.github/workflows/skill-validation.yml`) without requiring external API tokens or quotas (cloud Snyk security auditing is handled by `skills.sh` upon publication):
 
-- **Structural & hygiene validator**: run `python3 scripts/validate.py` to check `docs/skill-authoring.md` §9 compliance (frontmatter, line budgets, relative links, `README.md` skill count sync, and zero leaked secrets, local paths, or local backlog IDs).
-- **Local Snyk parser check (optional, no `SNYK_TOKEN` required)**: when `uvx` is pre-installed, run `python3 scripts/validate.py --snyk-inspect` (which executes `uvx snyk-agent-scan@latest inspect ./skills/`) to verify that Snyk's parser discovers all skills and resources cleanly. If `uvx` is missing, do **not** install it automatically; run `python3 scripts/validate.py` without `--snyk-inspect` and share `https://docs.astral.sh/uv/` if the user wants it locally.
+- **Validator tests & strict checks**: run `python3 scripts/test_validate.py` and `python3 scripts/validate.py --strict` to verify `docs/skill-authoring.md` §9 compliance (frontmatter, ≤ 150-line target, relative links, `README.md` skill count sync, and zero leaked secrets, local paths, or local backlog IDs).
+- **Local Snyk parser check (optional, no `SNYK_TOKEN` required)**: when `uvx` is pre-installed, run `python3 scripts/validate.py --strict --snyk-inspect` (which executes `uvx snyk-agent-scan@latest inspect ./skills/`) to verify that Snyk's parser discovers all skills and resources cleanly. If `uvx` is missing, do **not** install it automatically; run `python3 scripts/validate.py --strict` without `--snyk-inspect` and share `https://docs.astral.sh/uv/` if the user wants it locally.
 
 ## Verification Checklist
 
 Before claiming any skill or documentation change is complete, verify:
 
-- [ ] `python3 scripts/validate.py` passes with 0 errors (use `--snyk-inspect` when `uvx` is available locally; CI always runs `--snyk-inspect` via `.github/workflows/skill-validation.yml`).
+- [ ] `python3 scripts/test_validate.py` and `python3 scripts/validate.py --strict` pass with 0 errors and 0 warnings (use `--snyk-inspect` when `uvx` is available locally; CI always runs both via `.github/workflows/skill-validation.yml`).
 - [ ] `repomix-output.md` is refreshed when significant skill or structure changes were made (and remains ignored by Git).
 
 ## Agent Preferences

@@ -44,14 +44,13 @@ workflow/
     └── VALIDATION.md
 ```
 
-If `workflow/`, `workflow/<change-slug>/`, or any required artifact does not exist yet, **create the directory and initialize the missing files automatically** using the templates in `./resources/`.
+If `workflow/`, `workflow/<change-slug>/`, or any required artifact does not exist yet, **create the directory and initialize the missing files automatically** using the templates in `./resources/`. **Never place `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, or `VALIDATION.md` directly in `workflow/` root.** Keep `workflow/audits/` reports immutable; track live resolution in `workflow/BACKLOG.md` per `software-audit/resources/reconciliation.md`.
 
 ### Supporting Assets & Evidence
 
 Any agent or contributor may attach screenshots, diagrams, logs, or other supporting files:
 
-- **Storage location**:
-  - Store backlog evidence in `workflow/assets/` and change evidence in `workflow/<change-slug>/assets/`.
+- **Storage location**: Store backlog evidence in `workflow/assets/` and change evidence in `workflow/<change-slug>/assets/` — never scatter temporary evidence files in the repository root, source directories, or tracked `docs/` folders.
 - **Naming**: Use descriptive kebab-case filenames, optionally prefixed with an item or finding ID.
 - **Linking**: Reference evidence with relative Markdown links or images.
 
