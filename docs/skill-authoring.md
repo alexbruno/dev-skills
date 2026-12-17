@@ -73,9 +73,9 @@ Use the sections that fit the skill; omit empty ones.
   KISS/YAGNI win ties."
 - Cross-skill references are for **canonical concepts** (doctrine, workflow
   phases, review criteria). They assume the full skill set is installed.
-- When a skill must work standalone (the README supports installing one skill),
-  keep a **one-line operational summary** and label it as a summary; the
-  canonical definition still lives in exactly one place.
+- When a skill may also be used standalone, keep a **one-line operational
+  summary** and label it as a summary; the canonical definition still lives in
+  exactly one place.
 - **Resources travel with their skill; cross-skill references do not.** For
   procedures that must always be available, prefer the skill's own `resources/`.
 - Do not restate the five SOLID principles, the same checklist, or the same

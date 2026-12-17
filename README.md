@@ -2,15 +2,36 @@
 
 Curated, stack-agnostic agent skills for **spec-driven development**, **evidence-based verification**, **rapid onboarding to unfamiliar stacks**, and **eliminating recurring agent errors**.
 
-> **Repository Convention**: All skills, templates, and documentation in this repository are written in **English** so they can be shared and installed universally across any codebase.
-
 ## Installation
 
-Install all skills or a specific skill into any project using the `skills` CLI:
+These skills are designed to work together as a connected system. Install the full skill suite into your project using the `skills` CLI, and your agent will activate the relevant skills as needed:
 
 ```bash
 npx skills add alexbruno/dev-skills
 ```
+
+## Usage Examples
+
+Once installed, prompt your agent naturally. Here are a few high-leverage starting points:
+
+- **Onboard & Index a Repository** (`environment-preflight`, `codebase-indexing`):
+  > "Run an environment preflight on this repository and index the codebase so you have full context before we start."
+- **Product Owner: Frame a Backlog Item** (`product-owner`):
+  > "Act as the Product Owner for this project and let's frame a new backlog item for adding webhook notifications."
+- **Architect: Spec & Detailed Plan** (`architect`, `spec-driven-workflow`, `planning-and-task-breakdown`):
+  > "Act as the Architect, pick the Ready item from the backlog, and create a detailed spec and plan before writing any code."
+- **Architect: Coordinate Parallel Subagents** (`architect`, `developer`, `code-review`):
+  > "Act as the Architect and dispatch Developer subagents to execute non-conflicting tasks in parallel, then review the results."
+- **Run a Software Audit** (`software-audit`):
+  > "Act as the Software Auditor and perform a comprehensive security and architecture audit of this repository, saving a report for review."
+- **Persist Preferences & Domain Rules** (`agent-preferences`, `domain-knowledge`):
+  > "From now on in this project, always use `pnpm` instead of `npm` and always call billing customers `Account` (never `Tenant`). Record these permanently."
+
+### Practical Tips
+
+- **Sync with your project tracker via MCP**: Connect your agent to Jira, Linear, Trello, GitHub Issues, or any other project-management system via MCP and ask it to mirror and synchronize tickets with the local workflow (`product-owner`, `spec-driven-workflow`). Your agent stays aligned with the team's live board, local planning files stay untracked in Git, and versioned records like ADRs (`decision-records`) can link straight back to those tickets.
+- **Let durable memory compound across sessions**: Whenever you correct a recurring habit, clarify a business rule, or share an environment gotcha, tell the agent to persist it (`agent-preferences`, `domain-knowledge`, `operational-runbooks`, `error-to-guardrail`). Each session starts with better context and fewer repeated instructions.
+- **Install CodeGraph and Repomix for faster discovery**: On medium and large repositories, pre-installing `codegraph` and `repomix` lets `codebase-indexing` replace brute-force file scans with structural symbol queries and a single-file Markdown snapshot, improving accuracy and saving tokens. If either tool is not yet installed in your environment, `codebase-indexing` will never install packages automatically; instead, it explains the value of having both indexes available and shares official setup links so you can install them yourself.
 
 ## How the Skills Work Together
 
