@@ -35,6 +35,7 @@ flowchart TB
         D -.->|"Iterate"| C
     end
 
+    plan ~~~ deliver
     plan -->|"Scoped spec & plan"| deliver
     deliver -.->|"Guardrails, preferences & docs"| plan
 ```
