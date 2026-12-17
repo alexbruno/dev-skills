@@ -1,0 +1,43 @@
+name: Skill Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'docs/**'
+      - 'scripts/validate.py'
+      - 'README.md'
+      - 'AGENTS.md'
+      - '.github/workflows/skill-validation.yml'
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'docs/**'
+      - 'scripts/validate.py'
+      - 'README.md'
+      - 'AGENTS.md'
+      - '.github/workflows/skill-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Skills & Local Inspect
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Run structural & hygiene validator + Snyk local inspect
+        run: python3 scripts/validate.py --snyk-inspect

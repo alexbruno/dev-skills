@@ -43,13 +43,18 @@ This repository is **docs-only** (Markdown files, no supported source code):
   ```
   If `repomix` is not installed, do not install it or download via `npx` — explain the value of having it installed, point the user to `https://repomix.com/`, and fall back to plain file reads.
 
+## Skill Validation (Local & CI)
+
+All skills are validated locally and in CI (`.github/workflows/skill-validation.yml`) without requiring external API tokens or quotas (cloud Snyk security auditing is handled by `skills.sh` upon publication):
+
+- **Structural & hygiene validator**: run `python3 scripts/validate.py` to check `docs/skill-authoring.md` §9 compliance (frontmatter, line budgets, relative links, `README.md` skill count sync, and zero leaked secrets, local paths, or local backlog IDs).
+- **Local Snyk parser check (optional, no `SNYK_TOKEN` required)**: when `uvx` is pre-installed, run `python3 scripts/validate.py --snyk-inspect` (which executes `uvx snyk-agent-scan@latest inspect ./skills/`) to verify that Snyk's parser discovers all skills and resources cleanly. If `uvx` is missing, do **not** install it automatically; run `python3 scripts/validate.py` without `--snyk-inspect` and share `https://docs.astral.sh/uv/` if the user wants it locally.
+
 ## Verification Checklist
 
 Before claiming any skill or documentation change is complete, verify:
 
-- [ ] Every edited `SKILL.md` passes the §9 checks in `docs/skill-authoring.md` (`name` matches directory, English frontmatter, resolving relative links, within line budget, purpose + trigger + verification sections).
-- [ ] The documented skill count in `README.md` matches `ls -1 skills/*/SKILL.md | wc -l`.
-- [ ] Zero unversioned `workflow/` paths or local backlog IDs appear in tracked files.
+- [ ] `python3 scripts/validate.py` passes with 0 errors (use `--snyk-inspect` when `uvx` is available locally; CI always runs `--snyk-inspect` via `.github/workflows/skill-validation.yml`).
 - [ ] `repomix-output.md` is refreshed when significant skill or structure changes were made (and remains ignored by Git).
 
 ## Agent Preferences
