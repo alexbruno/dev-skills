@@ -15,7 +15,12 @@ Maintain a dual indexing setup and **use these indexed artifacts as your primary
 
 > **Execution order**: Always run **CodeGraph first** (when supported source files exist and `codegraph` is installed) and **Repomix second**. CodeGraph creates `.codegraph/.gitignore` (`*` / `!.gitignore`), so writing the Repomix snapshot to `.codegraph/repomix-output.md` keeps both local indexes inside `.codegraph/` and automatically ignored by Git without modifying the project's root `.gitignore`.
 
-> **No-Install Guardrail**: This skill **never installs packages** (no `npm install` or auto-downloading via `npx`) and **never modifies host/MCP configuration** (such as `codegraph install`). It only checks whether `codegraph` and `repomix` are already available in the user's environment; if either tool is missing, the agent informs the user and provides step-by-step instructions for the user to install it themselves.
+> **No-Install Guardrail**: This skill **never installs packages** (no `npm install` or auto-downloading via `npx`) and **never modifies host/MCP configuration** (such as `codegraph install`). It only checks whether `codegraph` and `repomix` are already available in the user's environment; if either tool is missing, the agent explains the value of having both installed, informs the user, and provides step-by-step links for the user to install them themselves.
+
+> **Communicate value when tools are missing**: Whenever `codegraph`, `repomix`, or both are not installed, briefly explain to the user **why having both tools in their environment matters** before sharing the setup links:
+> - **CodeGraph** provides structural symbol lookup, call paths, and dependency graphs (including hops that plain `grep`/`find` misses), reducing blind file scans and missed impact paths.
+> - **Repomix** generates a single-file Markdown snapshot of the repository layout and implementation, giving broad cross-file visibility with fewer exploratory reads and lower context/token overhead.
+> - **Together**, they complement each other (structural graph + full-repo overview), making onboarding, planning, debugging, refactoring, and audits faster and more accurate while staying strictly local to the user's machine.
 
 > **Local index rule**: both indexes are **local, persistent working artifacts**. Keep them on disk (never delete them during cleanup), but **do not version them**. CodeGraph's `.codegraph/.gitignore` automatically ignores everything inside `.codegraph/` (including `.codegraph/repomix-output.md`). Whenever Repomix writes outside `.codegraph/` (e.g., fallback root `repomix-output.md` or a custom `repomix.config.json` path), verify whether Git ignores it and advise the user to add it to `.gitignore` if untracked — never silently edit `.gitignore`.
 
@@ -39,6 +44,7 @@ Before running any CodeGraph command, check whether a `codegraph` binary is alre
 - **If `codegraph` is NOT available**:
   - **Do NOT install it** and **do NOT auto-download packages via `npx` or run `codegraph install`**.
   - **Alert the user immediately** that CodeGraph indexing requires `codegraph` to be installed in their environment and that this part of the skill cannot run without it.
+  - **Explain the value** (per the *Communicate value when tools are missing* rule above) so the user understands what structural intelligence is lost without CodeGraph and why pairing it with Repomix improves agent accuracy and efficiency.
   - Guide the user to install and set up CodeGraph following its **official documentation** (verifying provenance before installing and running any optional MCP/IDE integration themselves):
     - Docs: https://colbymchenry.github.io/codegraph/
     - GitHub: https://github.com/colbymchenry/codegraph
@@ -98,6 +104,7 @@ Before running Repomix, check whether a `repomix` binary is already available in
 - **If `repomix` is NOT available**:
   - **Do NOT install it** and **do NOT auto-download `repomix` via `npx`**.
   - **Alert the user immediately** that Repomix snapshot generation requires `repomix` to be installed in their environment and cannot run without it.
+  - **Explain the value** (per the *Communicate value when tools are missing* rule above) so the user understands how the Markdown snapshot complements CodeGraph with fast full-repo context and lower token overhead.
   - Guide the user to install Repomix following its **official documentation**, then re-invoke the agent once `repomix` is available on `PATH` (or project-locally at `./node_modules/.bin/repomix`):
     - Docs: https://repomix.com/
     - GitHub: https://github.com/yamadashy/repomix

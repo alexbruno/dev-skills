@@ -90,4 +90,4 @@ skeleton before any abstraction.
 
 - `environment-preflight` — identifies the stack and verifies tool access; may
   surface an unfamiliar stack.
-- `docs/skill-authoring.md` — B21 structure and trigger standards.
+- `docs/skill-authoring.md` — repository skill structure and trigger standards.

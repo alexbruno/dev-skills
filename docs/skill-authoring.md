@@ -1,8 +1,8 @@
 # Skill Authoring Standard
 
 > Applies to every `skills/<name>/SKILL.md` and its `resources/`.
-> This is a repository standard, not an agent skill. It is enforced by the
-> structural validator (B1a) and will be referenced by `spec-driven-workflow` (B5).
+> This is a repository standard, not an agent skill. It is referenced by
+> `spec-driven-workflow` when editing skills and verified against the checks in §9.
 
 ## 1. One Skill, One Job
 
@@ -47,11 +47,9 @@ Rules:
 - No essential decision may depend on a resource the core does not name.
 - If a skill exceeds the cap, move content to `resources/` or split the skill.
 
-> **Known exceptions**: `software-audit` is above the 250 hard cap until B5
-> moves its *Nine Dimensions* section to `resources/audit-dimensions.md`.
-> `npm-version-management` (220) and `spec-driven-workflow` (156) are above the
-> 150 target; B12 compacts npm, and `spec-driven-workflow` is a documented
-> warning.
+> **Known exceptions**: `software-audit` and `spec-driven-workflow` are above
+> the 150-line target (documented warnings) while remaining under the 250-line
+> hard cap.
 
 ## 4. Structure
 
@@ -69,7 +67,7 @@ Use the sections that fit the skill; omit empty ones.
 ## 5. Reference, Don't Repeat
 
 - Define a concept **once**, in its canonical skill.
-- Other skills point to it using the canonical vocabulary approved in B3:
+- Other skills point to it using the canonical vocabulary:
   "Apply the KISS-first doctrine in `code-simplification`: KISS is the master
   philosophy, SOLID is a contextual heuristic for object-oriented design, and
   KISS/YAGNI win ties."
@@ -111,7 +109,7 @@ Use the sections that fit the skill; omit empty ones.
 
 ## 9. Verification
 
-The B1a validator codifies these checks:
+Verify every skill change against these structural checks:
 
 - [ ] `name` matches the directory.
 - [ ] `description` is present, English, and within the length limit.
@@ -123,16 +121,16 @@ The B1a validator codifies these checks:
   `code-simplification` are allowed and expected.
 - [ ] Documented counts match their declared source: the number of skills comes
   from `skills/*/SKILL.md`, the nine dimensions from
-  `skills/software-audit/resources/audit-dimensions.md` (created by B5), and the
+  `skills/software-audit/resources/audit-dimensions.md`, and the
   README matches both.
 - [ ] No secrets, absolute local paths, or proprietary references.
 - [ ] The skill has a purpose paragraph, a trigger (a "When to use/apply/create"
   section, or a `description` containing a concrete "Use when..." clause), and a
   verification/output section. The rest of §4 is advisory.
 
-> **Ratchet**: a new violation fails the build; an existing violation is a
-> warning until that skill is edited. Every skill edited by an M1 item must meet
-> the minimum in the same change, and the committed baseline may only shrink.
+> **Ratchet**: a new violation fails the check; an existing violation is a
+> warning until that skill is edited. Every edited skill must meet the minimum
+> in the same change, and the committed baseline may only shrink.
 
 ## 10. Anti-Patterns
 
@@ -150,15 +148,15 @@ The B1a validator codifies these checks:
 
 A skill change is done when:
 
-- [ ] It passes the structural checks (B1a).
+- [ ] It passes the structural checks in §9.
 - [ ] It meets the §9 minimum, and the ratchet baseline did not grow.
 - [ ] The canonical doctrine is referenced, not duplicated.
 - [ ] A reader can answer "when do I use this?" from the description alone.
-- [ ] The change is recorded in the changelog (once B15 lands).
+- [ ] The change is recorded in the changelog when applicable.
 
 ## Relationship to Other Artifacts
 
 - **Design doctrine**: `code-simplification` (KISS master, SOLID contextual).
 - **Process**: `spec-driven-workflow`.
 - **Audit**: `software-audit`.
-- **Enforcement**: the structural validator (B1a).
+- **Verification**: structural checks in §9.

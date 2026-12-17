@@ -74,4 +74,4 @@ deterministic: automated check > config rule > documentation.
 ## References
 
 - `systematic-debugging` — root-cause debugging that may surface recurring classes.
-- `docs/skill-authoring.md` — B21 structure and trigger standards.
+- `docs/skill-authoring.md` — repository skill structure and trigger standards.

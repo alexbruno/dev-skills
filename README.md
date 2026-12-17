@@ -14,7 +14,7 @@ flowchart TD
     A --> B["2. Spec & Planning (Architect)\narchitect · spec-driven-workflow · planning-and-task-breakdown · decision-records"]
     B --> C["3. Incremental Build (Developer)\ndeveloper · incremental-implementation · code-simplification · systematic-debugging"]
     C --> D["4. Verify, Review & Audit (Architect / Auditor)\nverification-and-testing · code-review · software-audit"]
-    D --> E["5. Learn & Release\nerror-to-guardrail · changelog-management · npm-version-management"]
+    D --> E["5. Learn & Release\nerror-to-guardrail · agent-preferences · domain-knowledge · operational-runbooks · changelog-management · npm-version-management"]
     E -.->|"Recurring error -> permanent check"| A
 ```
 
@@ -23,7 +23,7 @@ flowchart TD
 - **Zero Repo Pollution**: `workflow/` is self-ignored via a dedicated `workflow/.gitignore` (`*`), keeping local planning artifacts out of Git without modifying the repository's root `.gitignore`.
 - **Safety & Advisory Guardrails**: Skills never auto-install third-party packages, never mutate host/MCP configuration, never run destructive release/Git commands automatically, and require `<REDACTED>` secret hygiene in audit outputs.
 
-## Available Skills (18)
+## Available Skills (21)
 
 ### Discovery & Stack Onboarding
 
@@ -65,6 +65,9 @@ flowchart TD
 | Skill | Description |
 | :--- | :--- |
 | [`error-to-guardrail`](./skills/error-to-guardrail/SKILL.md) | Convert recurring agent error classes into the cheapest deterministic guardrail in strict priority order: automated check (test/lint/typecheck/CI) > `AGENTS.md`/config rule > skill note. |
+| [`agent-preferences`](./skills/agent-preferences/SKILL.md) | Persist standing user engineering, style, and workflow preferences under `## Agent Preferences` in `AGENTS.md` (with optional `docs/conventions.md` overflow) so durable instructions never have to be repeated across sessions. |
+| [`domain-knowledge`](./skills/domain-knowledge/SKILL.md) | Capture ubiquitous language, domain terminology, and durable business invariants in `docs/domain.md` (referenced from `AGENTS.md`) so agents share the project's domain vocabulary and rules. |
+| [`operational-runbooks`](./skills/operational-runbooks/SKILL.md) | Document repeatable operational procedures, environment constraints, and recovery/rollback steps as concise, secret-free runbooks in `docs/runbooks/` (referenced from `AGENTS.md`). |
 | [`changelog-management`](./skills/changelog-management/SKILL.md) | Standardized changelog maintenance following Keep a Changelog and SemVer in `CHANGELOG.md`. |
 | [`npm-version-management`](./skills/npm-version-management/SKILL.md) | Advisory policy for `npm version` workflow: detects manual `package.json` version edits or Git tag drift via read-only checks and guides the user without running destructive commands. |
 

@@ -32,6 +32,6 @@ Create an ADR when a change involves:
 
 ## Rules
 
-1. **Link with `workflow/`**: Reference the ADR from `workflow/<change-slug>/PLAN.md` (and `workflow/<change-slug>/SPEC.md` if applicable) so design context stays connected.
+1. **Versioned & self-contained (never link to `workflow/`)**: ADRs are committed to Git and must stand on their own. **Never** link to or depend on unversioned local `workflow/` artifacts inside an ADR (references may only point *from* `workflow/` to an ADR, never the reverse). When traceability is helpful, link only to durable, shared sources: other ADRs, committed docs, commits, GitHub Issues/PRs, or cards/tickets from any project-management system (e.g., Jira, Linear, Trello) accessed via MCP, CLI, or user-provided links.
 2. **Keep it concise**: Focus on context, decision, alternatives rejected, and consequences—avoid turning an ADR into a tutorial or full specification.
 3. **Immutable history**: Once accepted, do not rewrite an old ADR's intent; if a decision changes later, create a new ADR that marks the previous one as `Superseded by <ADR-XXXX>`.

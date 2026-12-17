@@ -2,7 +2,7 @@
 
 - **Status**: Proposed | Accepted | Deprecated | Superseded by [ADR-XXXX](./XXXX-title.md)
 - **Date**: <YYYY-MM-DD>
-- **Related Workflow**: `workflow/<change-slug>/SPEC.md` / `workflow/<change-slug>/PLAN.md` (if applicable)
+- **References**: <Optional links to related ADRs, committed docs, commits, GitHub Issues/PRs, or project-management cards/tickets (e.g., Jira, Linear, Trello) when available — never unversioned `workflow/` paths>
 
 ## Context
 
