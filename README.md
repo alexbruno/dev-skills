@@ -41,10 +41,10 @@ flowchart TB
     deliver -.->|"Guardrails, preferences & docs"| plan
 ```
 
-- **Lean / Solo Mode (default for fast sprints)**: Start with `environment-preflight` (+ `unfamiliar-stack-onboarding` on new stacks), scope work in `workflow/<change-slug>/SPEC.md` and `PLAN.md`, build in verified slices (`incremental-implementation` + `verification-and-testing`), and convert recurring agent mistakes into deterministic checks (`error-to-guardrail`).
+- **Lean / Solo Mode (default for fast sprints)**: Start with `environment-preflight` and `codebase-indexing` (+ `unfamiliar-stack-onboarding` on new stacks), scope work with `spec-driven-workflow` (`SPEC.md` & `PLAN.md`), build in verified slices (`incremental-implementation` + `verification-and-testing`), and capture durable lessons as deterministic checks (`error-to-guardrail`) or versioned project knowledge (`agent-preferences`, `domain-knowledge`, `operational-runbooks`, `decision-records`).
 - **Multi-Role / Governance Mode (optional)**: Add `product-owner` (`workflow/BACKLOG.md` & `VALIDATION.md`), `architect` (specification, planning, review), `developer` (focused implementation), and `software-audit` (`workflow/audits/<Audit ID>.md`) when larger initiatives or multi-agent coordination warrant them.
-- **Zero Repo Pollution**: `workflow/` is self-ignored via a dedicated `workflow/.gitignore` (`*`), keeping local planning artifacts out of Git without modifying the repository's root `.gitignore`.
-- **Safety & Advisory Guardrails**: Skills never auto-install third-party packages, never mutate host/MCP configuration, never run destructive release/Git commands automatically, and require `<REDACTED>` secret hygiene in audit outputs.
+- **Zero Repo Pollution & One-Way References**: `workflow/` is self-ignored via a dedicated `workflow/.gitignore` (`*`), keeping local planning artifacts out of Git without modifying the repository's root `.gitignore`. Versioned files (code, ADRs, docs, commits) never link back to unversioned `workflow/` paths.
+- **Safety & Advisory Guardrails**: Skills never auto-install third-party packages, never mutate host/MCP configuration, never run destructive release/Git commands automatically, and enforce strict secret hygiene (`<REDACTED>` / placeholders) in audit reports and runbooks.
 
 ## Available Skills (21)
 
