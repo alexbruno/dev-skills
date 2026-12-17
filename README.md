@@ -20,8 +20,10 @@ Once installed, prompt your agent naturally. Here are a few high-leverage starti
   > "Act as the Product Owner for this project and let's frame a new backlog item for adding webhook notifications."
 - **Architect: Spec & Detailed Plan** (`architect`, `spec-driven-workflow`, `planning-and-task-breakdown`):
   > "Act as the Architect, pick the Ready item from the backlog, and create a detailed spec and plan before writing any code."
-- **Architect: Coordinate Parallel Subagents** (`architect`, `developer`, `code-review`):
-  > "Act as the Architect and dispatch Developer subagents to execute non-conflicting tasks in parallel, then review the results."
+- **Developer: Implement an Existing Plan** (`developer`, `incremental-implementation`, `verification-and-testing`):
+  > "Act as the Developer and implement the webhook notifications plan prepared by the Architect, verifying each step as you go."
+- **Architect: Coordinate Parallel Developer Subagents** (`architect`, `developer`, `code-review`):
+  > "Act as the Architect and dispatch Developer subagents to execute the plan by running non-conflicting tasks in parallel, then review the results."
 - **Run a Software Audit** (`software-audit`):
   > "Act as the Software Auditor and perform a comprehensive security and architecture audit of this repository, saving a report for review."
 - **Persist Preferences & Domain Rules** (`agent-preferences`, `domain-knowledge`):
