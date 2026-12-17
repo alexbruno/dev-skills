@@ -9,7 +9,7 @@ description: >-
 
 # Spec-Driven Workflow
 
-Adopt this workflow as the **standard software engineering process** for any non-trivial change. Do not jump straight into writing code; follow the gated lifecycle below using the `workflow/` directory to separate **why/value** (`BACKLOG.md`), **what** needs to change (`SPEC.md`), **how** it will be built (`PLAN.md`), **who** executes independent pieces (`TASKS.md`), **what** needs attention after implementation (`REVIEW.md`), and **whether** the delivered value meets product expectations (`VALIDATION.md`).
+Adopt this workflow for non-trivial changes. Use `workflow/` to separate value (`BACKLOG.md`), scope (`SPEC.md`), execution (`PLAN.md`), sharding (`TASKS.md`), review (`REVIEW.md`), and product validation (`VALIDATION.md`).
 
 ## Standard Operating Flow
 
@@ -31,36 +31,28 @@ Keep **`workflow/BACKLOG.md` as the only process document at the `workflow/` roo
 
 ```text
 workflow/
-├── .gitignore                # Required: Contains `*` so all workflow/ files stay untracked without editing root .gitignore
-├── BACKLOG.md                # Optional: Only process document at workflow/ root (Product Owner backlog & Ready briefs)
-├── audits/                   # Optional: Immutable audit reports, one file per run (named by Audit ID)
-│   └── AUDIT-<YYYYMMDD>-<scope-slug>.md
-├── assets/                   # Optional: Backlog-level screenshots, mockups, or supporting evidence
-└── <change-slug>/            # Required per non-trivial change (e.g., b1-checkout-fix, user-auth)
-    ├── assets/               # Optional: Change-specific screenshots, diagrams, logs, and evidence
-    ├── SPEC.md               # Required for any non-trivial change
-    ├── PLAN.md               # Required before implementation starts
-    ├── TASKS.md              # Optional: only for large plans or parallel/async agent work
-    ├── REVIEW.md             # Created during human or agent code review
-    └── VALIDATION.md         # Optional: Architect-to-PO delivery handoff and value sign-off
+├── .gitignore
+├── BACKLOG.md
+├── audits/AUDIT-<YYYYMMDD>-<scope-slug>.md
+├── assets/
+└── <change-slug>/
+    ├── assets/
+    ├── SPEC.md
+    ├── PLAN.md
+    ├── TASKS.md
+    ├── REVIEW.md
+    └── VALIDATION.md
 ```
 
-- **Audit reports (`workflow/audits/`)**: the `software-audit` skill writes one immutable report per audit run to `workflow/audits/AUDIT-<YYYYMMDD>-<scope-slug>.md` (e.g., `workflow/audits/AUDIT-20261127-full-repo.md`), where the filename is the same `Audit ID` recorded in the report header. Existing reports are never edited or deleted; `workflow/audits/` is a subdirectory, so `BACKLOG.md` remains the only process document at the `workflow/` root (alongside `workflow/.gitignore`). Findings record only `Observed State` at audit time; live resolution is the `## Audit Finding Resolution` ledger in `workflow/BACKLOG.md` (or lean-mode evidence) per `software-audit/resources/reconciliation.md`.
-- **Why `<change-slug>/` is mandatory**: Isolating every initiative in its own `workflow/<change-slug>/` directory allows multiple agents to work in parallel on different plans (as long as their code scopes do not conflict), and allows an Architect (`architect`) to specify and plan upcoming items in `workflow/<slug-b>/` while a Developer (`developer`) implements an already-approved plan in `workflow/<slug-a>/`.
-- **Never place `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, or `VALIDATION.md` directly in `workflow/` root.**
-
-If `workflow/`, `workflow/<change-slug>/`, or any required artifact does not exist yet, **create the directory and initialize the missing files automatically** using the templates in `./resources/`.
+If `workflow/`, `workflow/<change-slug>/`, or any required artifact does not exist yet, **create the directory and initialize the missing files automatically** using the templates in `./resources/`. **Never place `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, or `VALIDATION.md` directly in `workflow/` root.** Keep `workflow/audits/` reports immutable; track live resolution in `workflow/BACKLOG.md` per `software-audit/resources/reconciliation.md`.
 
 ### Supporting Assets & Evidence
 
-Any agent or contributor in **any phase** (`BACKLOG.md`, `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, or `VALIDATION.md`) may attach screenshots (e.g., annotated UI bug captures), diagrams, logs, or other supporting files to enrich context for downstream or peer agents:
+Any agent or contributor may attach screenshots, diagrams, logs, or other supporting files:
 
-- **Storage location**:
-  - Store backlog-level evidence referenced by `workflow/BACKLOG.md` in `workflow/assets/`.
-  - Store change-specific evidence referenced by `SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, or `VALIDATION.md` in `workflow/<change-slug>/assets/`.
-  - Never scatter temporary evidence files in the repository root, source directories, or tracked `docs/` folders.
-- **Naming**: Use clear, descriptive filenames (preferably kebab-case, prefixed with the related item/finding ID when applicable, such as `b1-checkout-bug-annotated.png` or `r2-mobile-overflow.png`).
-- **Linking**: Reference attached files from any Markdown document using relative links or image embeds (e.g., `![Annotated checkout bug](./assets/b1-checkout-bug-annotated.png)` or `[Failure log](./assets/test-failure.log)`).
+- **Storage location**: Store backlog evidence in `workflow/assets/` and change evidence in `workflow/<change-slug>/assets/` — never scatter temporary evidence files in the repository root, source directories, or tracked `docs/` folders.
+- **Naming**: Use descriptive kebab-case filenames, optionally prefixed with an item or finding ID.
+- **Linking**: Reference evidence with relative Markdown links or images.
 
 ### Version Control
 

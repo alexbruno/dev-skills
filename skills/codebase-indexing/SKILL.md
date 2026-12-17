@@ -5,6 +5,8 @@ description: >-
   CodeGraph and Repomix binaries. Checks tool availability in the user's
   environment without installing packages or mutating host/MCP configuration,
   and guides the user with setup steps when required tools are missing.
+  Use when onboarding to a repository, refreshing project context, or locating
+  architecture and symbol relationships before file-level exploration.
 ---
 
 # Codebase Indexing (CodeGraph + Repomix)

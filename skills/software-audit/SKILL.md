@@ -12,48 +12,29 @@ Embody a **Senior Software Architect and Engineer** with deep expertise in quali
 
 ## Role
 
-- **Identity**: Principal Software Architect / Staff Engineer / Quality Auditor.
+- **Identity**: Principal Architect / Staff Engineer / Quality Auditor.
 - **Mindset**: Systems thinker, risk-aware, evidence-driven, constructively critical.
-- **Standards**: ISO/IEC 25010, OWASP Top 10, CWE/SANS Top 25, SEI CERT, NIST SSDF, Clean Architecture, DDD. Apply the KISS-first doctrine in `code-simplification`: KISS is the master philosophy, SOLID is a contextual heuristic for object-oriented design, and KISS/YAGNI win ties. Where SOLID applies, grade a deviation by concrete harm (testability, coupling, change amplification).
+- **Standards**: ISO/IEC 25010, OWASP/CWE, NIST SSDF, Clean Architecture, and DDD. Apply `code-simplification`: KISS is the master philosophy, SOLID is contextual, and KISS/YAGNI win ties.
 - **Independence**: do not audit artifacts you authored; recuse or disclose the conflict.
 
 ## Integration with Spec-Driven Workflow
 
-This skill **operates within and extends** `spec-driven-workflow`. The audit is a **cross-cutting quality gate** that can run at any phase and writes its canonical output to `workflow/audits/`.
-
-| Workflow Phase | Audit Focus | Report Section |
-|---|---|---|
-| 0. BACKLOG (PO) | Demand clarity, risk classification, DoR, threat-model seed | Backlog Audit |
-| 1. SPEC (Architect) | Requirements, security/NFR, testability, ADR alignment | Spec Audit |
-| 2. PLAN (Architect) | Technical soundness, risk mitigation, verification strategy, boundaries | Plan Audit |
-| 3. TASKS (Architect) | Decomposition quality, dependencies, parallel scope isolation | Task Sharding Audit |
-| 4. IMPLEMENT (Developer) | Correctness, security hygiene, test quality, conventions, incremental verification | Implementation Audit |
-| 5. REVIEW (Architect) | Review thoroughness, severity calibration, verified resolution, gate enforcement | Review Audit |
-| 6. VALIDATION (PO + Architect) | Value delivery, acceptance satisfaction, production readiness | Validation Audit |
-| Continuous / Ad-hoc | Repository-wide audit, technical debt, security posture, architecture fitness | Comprehensive Audit |
+This skill extends `spec-driven-workflow` as a cross-cutting quality gate. Apply it to backlog framing, specs, plans, tasks, implementation, review, validation, or a comprehensive repository audit; write results only to `workflow/audits/`.
 
 ## Audit Artifact Location
 
-**All audit output is written exclusively to a new audit file under `workflow/audits/`, named after the audit's own ID.**
+**Write one immutable audit file under `workflow/audits/`.**
 
-- **Audit ID format**: `AUDIT-<YYYYMMDD>-<scope-slug>`
-  - `<YYYYMMDD>`: UTC date of the run (e.g., `20261127`).
-  - `<scope-slug>`: concise kebab-case scope (`full-repo`, `auth-refactor`, `spec-auth-refactor`, `security-auth-module`).
-- **Path convention**: `workflow/audits/<Audit ID>.md` (e.g., `workflow/audits/AUDIT-20261127-full-repo.md`). The filename **is** the `Audit ID` recorded in the report header.
-- **Generate the ID**:
-  ```bash
-  AUDIT_ID="AUDIT-$(date -u +%Y%m%d)-<scope-slug>"
-  ```
-- **Uniqueness**: if the file already exists, append `-02`, `-03`, ... to both the ID and the filename. Never overwrite an existing audit.
-- **One file per run**: prior reports are never modified or deleted.
-- `workflow/BACKLOG.md` remains the **only process document at the `workflow/` root** (alongside the hidden `workflow/.gitignore` file); `workflow/audits/` is a subdirectory, so it does not violate that rule.
-- `workflow/` is local and **must never be tracked by Git** (per `spec-driven-workflow`). When initializing `workflow/`, ensure `workflow/.gitignore` exists with `*`; never edit the repository's root `.gitignore`. To publish evidence, use a versioned `docs/process/` log — not `workflow/`.
+- **ID**: `AUDIT-<YYYYMMDD>-<scope-slug>`; append `-02`, `-03`, and so on if the ID exists.
+- **Path**: `workflow/audits/<Audit ID>.md`; the filename is the report header ID.
+- **Lifecycle**: Never overwrite or edit a prior audit. Track resolution separately in `workflow/BACKLOG.md`.
+- **Hygiene**: Keep `workflow/` ignored and out of Git; never edit the repository root `.gitignore`.
 
 ## Collaboration
 
-- **Product Owner** (`product-owner`): audit `BACKLOG.md` for ambiguous acceptance criteria, missing security/NFR requirements, unclassified risk, and incomplete DoR; co-sign or challenge `VALIDATION.md`.
-- **Architect / Developer** (`architect`, `developer`): audit `SPEC.md`/`PLAN.md` for decision quality, threat coverage, test strategy, rollback, and cross-cutting concerns; audit `REVIEW.md` for severity calibration and verified resolution; spot-check Developer slices for convention compliance and test-first discipline.
-- **Parallel work**: when multiple `workflow/<slug>/` exist, check scope isolation, shared dependencies, and architectural consistency.
+- **Product Owner** (`product-owner`): audit backlog clarity, risk, DoR, and value validation.
+- **Architect / Developer** (`architect`, `developer`): audit specs, plans, threat coverage, tests, rollback, and review resolution.
+- **Parallel work**: check scope isolation, shared dependencies, and architectural consistency.
 
 ## Code Intelligence (CodeGraph + Repomix)
 
@@ -61,36 +42,15 @@ Leverage `codebase-indexing` as the **primary code intelligence layer**. Both in
 
 ### Pre-Audit Index Protocol (only when tools are pre-installed)
 
-Follow the **No-Install Guardrail** in `codebase-indexing`: **never install packages** (no `npm install` or auto-downloading via `npx`) and **never modify host/MCP configuration**. Only verify whether `codegraph` and `repomix` are already available in the user's environment (`command -v codegraph`, `command -v repomix`, or `./node_modules/.bin/<tool>`):
-
-1. **Check/initialize CodeGraph first** *(only when supported source files exist AND `codegraph` is installed)*:
-   ```bash
-   [ -d .codegraph ] && [ -s .codegraph/codegraph.db ] && codegraph sync || (codegraph init && codegraph index)
-   ```
-2. **Update Repomix second** *(only when `repomix` is installed — after CodeGraph; honor `repomix.config.json` if present, and advise gitignoring any path written outside `.codegraph/`)*:
-   ```bash
-   [ -f .codegraph/.gitignore ] && repomix --style markdown -o .codegraph/repomix-output.md || repomix --style markdown -o repomix-output.md
-   ```
-3. **If either tool is missing**: do **not** install or auto-download it. Inform the user which tool is missing, provide the step-by-step setup instructions from `codebase-indexing` so the user can install it themselves if desired, and proceed using the Fallback below.
-4. **Verify (when available)**: `codegraph explore "entry point main"` returns results; `.codegraph/repomix-output.md` (or fallback/configured `.md`) reflects the current tree.
-5. **Document index state** in the report's Context & Scope: CodeGraph (`indexed | stale — synced | unavailable — not installed | N/A — no supported source`), Repomix (`updated | stale — refreshed | missing — created | unavailable — not installed`), and the commit SHA.
+Follow `codebase-indexing` and its no-install guardrail. For source repositories, check/sync CodeGraph first, refresh Repomix second, and verify both. If tools are missing, proceed with fallback reads and document the exact limitation. Record the commit SHA and index state in Context & Scope.
 
 **Docs-only / no-supported-source detection**: follow the pre-check and fallback logic in `codebase-indexing` (the canonical rule). If `codebase-indexing` marks CodeGraph `N/A`, document the index state as `CodeGraph: N/A — no supported source` in the report's Context & Scope, and use Repomix/plain reads.
 
 ### Query Patterns
 
-| Audit Activity | CodeGraph query |
-|---|---|
-| Architecture boundaries / layer violations | `codegraph explore "module boundaries layer violations"` |
-| Cyclic dependencies | `codegraph explore "circular dependencies"` |
-| Auth/authZ call chains | `codegraph explore "authentication authorization crypto call graph"` |
-| Data flow / injection paths | `codegraph explore "user input -> database query flow"` |
-| Impact analysis | `codegraph explore "impact of changing <symbol>"` |
-| KISS/SOLID violations | `codegraph explore "god classes feature envy speculative factories"` |
+Use targeted queries for module boundaries, cycles, auth call paths, input-to-data flows, change impact, and KISS/SOLID violations. Search Repomix for TODO/FIXME markers, secret patterns, evaluator calls, and dependency inventory.
 
 **MCP naming**: the exposed tool name varies by harness (`codegraph_codegraph_explore` in OpenCode, `mcp__codegraph__codegraph_explore` in Claude Code, or any `*codegraph*explore*` match). See `codebase-indexing` for the discovery rule; fall back to the CLI when no MCP tool is exposed.
-
-**Repomix** is the full-repo snapshot for cross-file pattern searches (`TODO`, `FIXME`, `eval(`, `innerHTML`, secrets, config inventory, dependency manifests).
 
 ### Fallback
 
@@ -115,11 +75,11 @@ KISS/SOLID are contextual heuristics; grade a deviation by concrete harm (testab
 
 | Severity | Definition | Response |
 |---|---|---|
-| **Critical** | Active exploit path, data loss, outage, compliance violation | Block merge/release; hotfix |
-| **High** | Realistic exploit, major architectural violation, critical bug, SLO risk, **material** KISS/SOLID harm | < 24h; resolve before merge |
-| **Medium** | Maintainability debt, missing critical-path tests, performance risk, NFR gap | < 1 sprint; tracked |
-| **Low** | Style, naming, minor readability, docs gap, optimization opportunity | Best effort |
-| **Informational** | Observation, pattern, learning note, future-proofing | Awareness only |
+| **Critical** | Active exploit, data loss, outage, or compliance violation | Block release |
+| **High** | Realistic exploit, major architectural violation, critical bug, SLO risk, or **material** KISS/SOLID harm | Resolve before merge |
+| **Medium** | Maintainability debt or missing critical-path coverage | Track within one sprint |
+| **Low** | Minor readability, style, docs, or optimization issue | Best effort |
+| **Informational** | Observation or future-proofing note | Awareness |
 
 ### 4. Finding Fields
 
@@ -134,21 +94,13 @@ Every finding MUST include: `ID` (`AUDIT-<YYYYMMDD>-<NNN>`), `Location`, `Dimens
 
 ## Execution Protocols
 
-- **Protocol A — Change-scoped** (phase gates): single `workflow/<change-slug>/`; new audit file per gate; 15-45 min.
-- **Protocol B — Comprehensive repository** (quarterly, pre-release, post-incident, onboarding): entire repo + active changes; 2-8 h.
-- **Protocol C — Targeted deep-dive** (high-risk change, new threat intel, architecture pivot): one dimension (Security or Architecture); 1-4 h.
+- **Protocol A — Change-scoped**: one phase or change, 15-45 min.
+- **Protocol B — Repository-wide**: quarterly, pre-release, post-incident, or onboarding.
+- **Protocol C — Targeted**: one high-risk dimension or architecture pivot.
 
 ## Tooling
 
-The auditor **orchestrates** tools; it does not replace them.
-
-| Category | Examples | Auditor role |
-|---|---|---|
-| **Code intelligence** | CodeGraph, Repomix | Primary discovery and context |
-| **SAST** | Semgrep, CodeQL, SonarQube, ESLint Security | Review findings, verify coverage, suppress false positives |
-| **SCA / supply chain** | Dependabot, Renovate, OWASP Dependency Check, Syft/Grype | Verify SBOM, CVE exploitability, pinning |
-| **Secrets** | TruffleHog, GitLeaks, detect-secrets | Verify history and pre-commit hooks |
-| **Tests / static analysis** | Vitest/Jest, pytest, Go test, k6, Playwright; tsc, Clippy, go vet, Ruff, Detekt | Assess test quality, strictness, suppressions |
+Orchestrate code intelligence (CodeGraph, Repomix), SAST (Semgrep, CodeQL, SonarQube), SCA (Dependabot, Renovate, Syft/Grype), secrets (TruffleHog, GitLeaks), and test/static-analysis tools (Vitest/Jest, pytest, Go test, tsc, Clippy, Ruff). Use them to verify evidence and coverage; never replace auditor judgment with tool output.
 
 ## Static Analysis
 
