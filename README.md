@@ -18,12 +18,13 @@ The repository is organized as a modular engineering system rather than disconne
 
 ```mermaid
 flowchart TB
+    P(["<b>0. Product Framing</b> <i>(optional)</i><br/>product-owner"])
+
     subgraph plan["Plan & Discover"]
         direction LR
-        P["<b>0. Product Framing</b><br/><i>(optional)</i><br/>product-owner"]
         A["<b>1. Discovery & Onboarding</b><br/>environment-preflight<br/>codebase-indexing<br/>unfamiliar-stack-onboarding"]
         B["<b>2. Spec & Planning</b><br/>architect<br/>spec-driven-workflow<br/>planning-and-task-breakdown<br/>decision-records"]
-        P --> A --> B
+        A --> B
     end
 
     subgraph deliver["Build, Verify & Learn"]
@@ -35,7 +36,7 @@ flowchart TB
         D -.->|"Iterate"| C
     end
 
-    plan ~~~ deliver
+    P --> plan
     plan -->|"Scoped spec & plan"| deliver
     deliver -.->|"Guardrails, preferences & docs"| plan
 ```
