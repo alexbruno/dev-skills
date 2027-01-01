@@ -19,7 +19,7 @@ Once installed, prompt your agent naturally. Here are a few high-leverage starti
 - **Product Owner: Frame a Backlog Item** (`product-owner`):
   > "Act as the Product Owner for this project and let's frame a new backlog item for adding webhook notifications."
 - **Architect: Spec & Detailed Plan** (`architect`, `spec-driven-workflow`, `planning-and-task-breakdown`):
-  > "Act as the Architect, pick the Ready item from the backlog, and create a detailed spec and plan before writing any code."
+  > "Act as the Architect, pick the Todo item from the backlog, and create a detailed spec and plan before writing any code."
 - **Developer: Implement an Existing Plan** (`developer`, `incremental-implementation`, `verification-and-testing`):
   > "Act as the Developer and implement the webhook notifications plan prepared by the Architect, verifying each step as you go."
 - **Architect: Coordinate Parallel Developer Subagents** (`architect`, `developer`, `code-review`):
@@ -120,7 +120,7 @@ flowchart TB
 | Skill | Description |
 | :--- | :--- |
 | [`incremental-implementation`](./skills/incremental-implementation/SKILL.md) | Build features and refactorings in small, verified vertical slices aligned with `PLAN.md` and `TASKS.md`. |
-| [`code-simplification`](./skills/code-simplification/SKILL.md) | Canonical KISS-first doctrine (with SOLID as a contextual OOP heuristic) to simplify code for human readability without changing behavior. |
+| [`code-simplification`](./skills/code-simplification/SKILL.md) | Canonical KISS-first doctrine (with SOLID as a contextual OOP heuristic) to simplify code and clean dead/unused code without changing behavior. |
 | [`systematic-debugging`](./skills/systematic-debugging/SKILL.md) | Root-cause analysis, failing regression tests, and disciplined debugging before applying fixes. |
 
 ### Verification, Review & Auditing

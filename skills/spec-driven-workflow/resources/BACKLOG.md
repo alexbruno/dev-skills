@@ -10,14 +10,14 @@ Prioritized list of product evolutions, features, bug reports, and improvements 
 
 | Order | ID | Title | Type | Class of Service | Status | Change | Value / Impact |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | B1 | <Short item title> | Feature \| Bug \| Improvement | Expedite \| Fixed Date \| Standard \| Intangible | Ready \| Refining \| Idea \| In Downstream \| Done | — *(or [`<change-slug>/`](./<change-slug>/))* | <Why this matters to users/business> |
-| 2 | B2 | <Short item title> | Feature \| Bug \| Improvement | Standard | Idea | — | <Why this matters to users/business> |
+| 1 | B1 | <Short item title> | Feature \| Bug \| Improvement | Expedite \| Fixed Date \| Standard \| Intangible | Backlog \| Refining \| Todo \| In Progress \| Done | — *(or [`<change-slug>/`](./<change-slug>/))* | <Why this matters to users/business> |
+| 2 | B2 | <Short item title> | Feature \| Bug \| Improvement | Standard | Backlog | — | <Why this matters to users/business> |
 
 ---
 
 ## Active Demand Brief: <ID - Short Title>
 
-> Complete this section when an item is refined to `Ready` for handoff to the Architect (`workflow/<change-slug>/SPEC.md`).
+> Complete this section when an item is refined to `Todo` for handoff to the Architect (`workflow/<change-slug>/SPEC.md`).
 
 - **Backlog ID**: `<B1>`
 - **Change Directory**: — *(linked by Architect as [`<change-slug>/`](./<change-slug>/) when pulled into downstream)*

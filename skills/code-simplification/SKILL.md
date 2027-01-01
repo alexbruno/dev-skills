@@ -1,9 +1,11 @@
 ---
 name: code-simplification
 description: >-
-  Simplify code for readability and directness without changing behavior. Use
-  when refactoring, addressing review feedback, or code feels over-engineered.
-  Do not use for adding new behavior.
+  Simplify and clean code for readability, directness, and hygiene without
+  changing behavior (including removing dead code, unused imports, declarations,
+  and orphan methods). Use when refactoring, cleaning up unused code, addressing
+  review feedback, or when code feels over-engineered. Do not use for adding
+  new behavior.
 ---
 
 # Code Simplification
@@ -46,9 +48,10 @@ Make code **clean, direct, and easy for humans to read** while preserving exact 
 ---
 ## When to Apply
 
-- Right after a feature or bug fix works and tests pass, to clean up rough or over-complicated details.
+- Right after a feature or bug fix works and tests pass, to clean up rough, unused, or over-complicated details.
+- When refactoring leaves behind orphan functions/methods, unused imports, declarations, parameters, types, or unreachable branches.
 - When functions have deep `if/else` nesting, long monolithic blocks, or unclear names.
-- When `workflow/<change-slug>/REVIEW.md` flags readability, maintainability, or over-engineering issues.
+- When `workflow/<change-slug>/REVIEW.md` flags readability, maintainability, dead code, or over-engineering issues.
 
 ---
 
@@ -63,6 +66,7 @@ Make code **clean, direct, and easy for humans to read** while preserving exact 
 - **Enforce single responsibility**: split units with multiple reasons to change only when it reduces concrete harm such as change amplification. (SRP — where applicable)
 - **Prefer composition over inheritance**: avoid deep hierarchies; use composition and delegation. (LSP + OCP — where applicable)
 - **Keep interfaces small and focused**: don't force clients to implement unused methods. (ISP — where applicable)
+- **Remove dead code and unused artifacts**: delete unused imports, variables, constants, types, parameters, unreachable branches, and genuinely orphan functions/methods within the change scope — only after verifying no callers, public exports, framework hooks, or dynamic/reflection references depend on them (use `codebase-indexing` / CodeGraph when available). (KISS + YAGNI)
 
 ---
 
@@ -71,6 +75,8 @@ Make code **clean, direct, and easy for humans to read** while preserving exact 
 - Do **not** alter public APIs, return shapes, or error handling unless explicitly requested.
 - Do **not** refactor unrelated files outside the current change scope.
 - Do **not** remove edge-case checks (`null`, empty, boundary conditions) unless proven unreachable.
+- Do **not** delete or modify commented-out code blocks — leave them untouched so developers can intentionally retain code for future recovery.
+- Do **not** delete symbols that appear unused without first verifying callers, public exports, framework entrypoints, or dynamic/reflection usage (Chesterton's Fence).
 - Do **not** add abstractions/patterns "for future flexibility" without a concrete, current need (YAGNI — KISS enforcement).
 - Do **not** add ceremony to satisfy a principle. A SOLID deviation under KISS is acceptable without a documented trade-off.
 
@@ -78,7 +84,7 @@ Make code **clean, direct, and easy for humans to read** while preserving exact 
 
 ## Verification
 
-1. Review the diff to confirm every change is simpler, cleaner, and strictly behavior-preserving.
+1. Review the diff to confirm every change is simpler, cleaner, and strictly behavior-preserving, with no leftover unused imports, declarations, or orphan helpers in the changed files (and no commented-out code blocks removed).
 2. Run the test suite, linter, and typechecker to verify all checks pass unchanged.
 3. **KISS/SOLID Check**: For each changed unit, verify:
    - Single, clear responsibility? (SRP, where applicable)

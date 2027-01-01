@@ -71,7 +71,7 @@ Create or update `BACKLOG.md` when a Product Owner (or stakeholder) wants to fra
 - **Purpose**: Separate product discovery, priority, and user value (*why* and *who*) from technical design (`SPEC.md`).
 - **Template**: Start from [BACKLOG.md](./resources/BACKLOG.md).
 - **Rules**:
-  - Maintain an ordered **Product Backlog** table for candidate evolutions, features, and bug reports (`Idea`, `Refining`, `Ready`, `In Downstream`, `Done`).
+  - Maintain an ordered **Product Backlog** table for candidate evolutions, features, and bug reports (`Backlog`, `Refining`, `Todo`, `In Progress`, `Done`).
   - Complete the **Active Demand Brief** and **Definition of Ready (DoR)** before handing an item off to `SPEC.md`.
   - Keep the **Active Demand Brief** free of technical implementation details (file paths, schemas, or code).
   - **Audit finding reconciliation**: when audits run, maintain the `## Audit Finding Resolution` ledger in `workflow/BACKLOG.md` (status, evidence links such as commit/PR/test links, owner) per `software-audit`; never edit prior audit reports.
@@ -86,7 +86,7 @@ Create `workflow/<change-slug>/SPEC.md` first for any new feature, bug fix, or a
   - State both **Goals** and **Non-Goals** to prevent scope creep.
   - Write testable **Acceptance Criteria** so completion is objective.
   - For bug fixes, document reproduction steps, expected vs. actual behavior, and root cause (once known).
-  - **Backlog traceability**: Whenever a change originates from `workflow/BACKLOG.md`, immediately add a relative link to `./<change-slug>/` (e.g., ``[`<change-slug>/`](./<change-slug>/)``) on that backlog item's row (and Active Demand Brief, if present) and set its status to `In Downstream` so the Product Owner and reviewers can navigate directly to the change directory without scanning `workflow/`.
+  - **Backlog traceability**: Whenever a change originates from `workflow/BACKLOG.md`, immediately add a relative link to `./<change-slug>/` (e.g., ``[`<change-slug>/`](./<change-slug>/)``) on that backlog item's row (and Active Demand Brief, if present) and set its status to `In Progress` so the Product Owner and reviewers can navigate directly to the change directory without scanning `workflow/`.
 
 ### 2. `workflow/<change-slug>/PLAN.md` — Map Execution Steps
 

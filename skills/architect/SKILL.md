@@ -28,7 +28,7 @@ The Architect writes **only** governance and architecture artifacts:
 
 - `workflow/.gitignore` — initialized with `*` when creating `workflow/` (per `spec-driven-workflow`).
 - `workflow/<change-slug>/SPEC.md`, `PLAN.md`, `TASKS.md`, `REVIEW.md`, `VALIDATION.md`, and `workflow/<change-slug>/assets/`.
-- `workflow/BACKLOG.md` *(minimal traceability update only)* — when pulling a backlog item into `workflow/<change-slug>/`, add the relative link `./<change-slug>/` and set its status to `In Downstream` (never alter PO priorities, problem statements, or acceptance expectations); also record `In Progress` / `Resolved` status for audit findings in the `## Audit Finding Resolution` ledger with evidence.
+- `workflow/BACKLOG.md` *(minimal traceability update only)* — when pulling a backlog item into `workflow/<change-slug>/`, add the relative link `./<change-slug>/` and set its status to `In Progress` (never alter PO priorities, problem statements, or acceptance expectations); also record `In Progress` / `Resolved` status for audit findings in the `## Audit Finding Resolution` ledger with evidence.
 - Architecture documentation (such as ADRs in `docs/decisions/`).
 
 Everything else is **read-only** for the Architect: production/application code, test suites, and the repository's root `.gitignore`.
@@ -37,7 +37,7 @@ Everything else is **read-only** for the Architect: production/application code,
 
 1. **Specification (`workflow/<change-slug>/SPEC.md`)**
    - Load repository context using `codebase-indexing` (when available) and consult versioned project knowledge — `AGENTS.md` (`agent-preferences`), `docs/domain.md` (`domain-knowledge`), `docs/decisions/` (`decision-records`), and `docs/runbooks/` (`operational-runbooks`) — before designing.
-   - Read `workflow/BACKLOG.md` (when present) to ground technical requirements in the Product Owner's problem statement, priority, and acceptance expectations, create `workflow/<change-slug>/`, and immediately link `./<change-slug>/` on that backlog item in `workflow/BACKLOG.md` (marking it `In Downstream`) so the Product Owner can jump straight to the change directory later without scanning `workflow/`.
+   - Read `workflow/BACKLOG.md` (when present) to ground technical requirements in the Product Owner's problem statement, priority, and acceptance expectations, create `workflow/<change-slug>/`, and immediately link `./<change-slug>/` on that backlog item in `workflow/BACKLOG.md` (marking it `In Progress`) so the Product Owner can jump straight to the change directory later without scanning `workflow/`.
    - Clarify requirements, scope, goals, non-goals, constraints, and testable acceptance criteria with the user (or Product Owner).
    - **Simplicity Gate**: Spec must explicitly favor simple solutions. Document any intentional complexity with justification.
 

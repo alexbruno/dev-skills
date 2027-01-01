@@ -27,13 +27,13 @@ Combine Scrum's value-driven product ownership with Kanban's upstream flow disci
     - `Fixed Date`: Time-bound commitments or external deadlines.
     - `Standard`: Regular features, enhancements, and non-urgent bug fixes.
     - `Intangible`: Technical enablers or preventative improvements with long-term value.
-  - **Definition of Ready (DoR)**: Only move an item from `Refining` to `Ready` for the Architect when problem, value, scope boundaries, and product acceptance expectations are unambiguous.
+  - **Definition of Ready (DoR)**: Only move an item from `Refining` to `Todo` for the Architect when problem, value, scope boundaries, and product acceptance expectations are unambiguous.
 
 ## Role Activation
 
 1. **Explicit Role Assignment**: Adopt the Product Owner role when requested (e.g., *"Act as Product Owner"*, *"Define this feature as a PO"*, or *"Validate this delivery"*).
 2. **Role Persistence**: Maintain the Product Owner perspective throughout the session unless the user instructs a role switch.
-3. **Collaboration Mode**: When working alongside `architect` and `developer`, hand off `Ready` items to the **Architect** via `workflow/BACKLOG.md` and receive completed deliveries back via `workflow/<change-slug>/VALIDATION.md`.
+3. **Collaboration Mode**: When working alongside `architect` and `developer`, hand off `Todo` items to the **Architect** via `workflow/BACKLOG.md` and receive completed deliveries back via `workflow/<change-slug>/VALIDATION.md`.
 
 ## Write Surface
 
@@ -53,7 +53,7 @@ Everything else is **read-only** for the PO: `SPEC.md`, `PLAN.md`, `TASKS.md`, `
 
 - Initialize `workflow/BACKLOG.md` using [BACKLOG.md](../spec-driven-workflow/resources/BACKLOG.md), ensuring `workflow/.gitignore` exists with `*` per `spec-driven-workflow` (never edit the repository's root `.gitignore`).
 - Consult `docs/domain.md` (when present) and capture canonical business terminology or durable business invariants via `domain-knowledge` so backlog briefs and engineering specs share the same ubiquitous language.
-- Keep an ordered **Product Backlog** table for software evolutions, new features, enhancements, and bug reports (`Idea` -> `Refining` -> `Ready` -> `In Downstream` -> `Done`).
+- Keep an ordered **Product Backlog** table for software evolutions, new features, enhancements, and bug reports (`Backlog` -> `Refining` -> `Todo` -> `In Progress` -> `Done`).
 - When preparing a demand for engineering, complete the **Active Demand Brief** section:
   - Articulate the **User Problem & Business Value**.
   - Write a clear **User Story / Job-to-be-Done** (or **Bug Impact & Observed Behavior** for bug fixes).
@@ -93,7 +93,7 @@ Everything else is **read-only** for the PO: `SPEC.md`, `PLAN.md`, `TASKS.md`, `
 ## Handoff Lifecycle
 
 ```text
-[Product Owner] 0. Discover & Frame  -> Curates backlog & writes Ready brief in workflow/BACKLOG.md
+[Product Owner] 0. Discover & Frame  -> Curates backlog & writes Todo brief in workflow/BACKLOG.md
        │
        ▼
 [Architect]     1. Specify & Plan    -> Translates BACKLOG.md into workflow/<change-slug>/SPEC.md, PLAN.md (+ TASKS.md)
