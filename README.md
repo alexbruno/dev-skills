@@ -63,9 +63,10 @@ flowchart TB
 
     subgraph stack["Stack-Specific Skills"]
         direction LR
+        H["<b>Web</b><br/>web-interface-development"]
         F["<b>React Native</b><br/>react-native-development"]
         G["<b>Node.js / JS / TS with npm</b><br/>npm-version-management"]
-        F ~~~ G
+        H ~~~ F ~~~ G
     end
 
     P --> plan
@@ -105,7 +106,7 @@ flowchart TB
   - `software-audit` uses `environment-preflight`, `codebase-indexing`, `code-simplification`, and `verification-and-testing` evidence to write immutable reports in `workflow/audits/`.
   - For bugs/regressions or recurring error classes surfaced in an audit, recommendations hand off to `systematic-debugging` and `error-to-guardrail`, while `product-owner`, `architect`, and `developer` reconcile findings with evidence in `workflow/BACKLOG.md`.
 
-## Available Skills (22)
+## Available Skills (23)
 
 The catalog has three layers. **Core Engineering Skills** govern how projects are discovered, specified, built, verified, and remembered, independent of the stack being built. **Interface & Design Skills** carry interface discipline that applies across platforms, and that layer gains its own group below as its skills ship. **Stack-Specific Skills** carry rules dedicated to one stack, named in each description. Layers compose with the delivery lifecycle rather than replacing it: the core group keeps its lifecycle subheadings, which say when in the flow a skill acts, while the layer says what a skill is bound to.
 
@@ -160,6 +161,7 @@ The catalog has three layers. **Core Engineering Skills** govern how projects ar
 
 | Skill | Description |
 | :--- | :--- |
+| [`web-interface-development`](./skills/web-interface-development/SKILL.md) | For the web: build and fix interfaces that are semantic, responsive, and resilient to real data, covering HTML and forms, focus, native components, responsive CSS, layout stability, mobile-web behavior, and worst-case content, framework-neutral with setup detection mapping the rules onto the project's stack. |
 | [`react-native-development`](./skills/react-native-development/SKILL.md) | For React Native: build and fix interfaces that render correctly, scroll smoothly, and feel native, covering rendering correctness, virtualized lists, native navigation, state architecture, gestures, and animation, with Expo-specific mechanisms isolated in a resource. |
 | [`npm-version-management`](./skills/npm-version-management/SKILL.md) | For Node.js, JS, and TS projects using npm: advisory policy for the `npm version` workflow, detecting manual `package.json` version edits or Git tag drift via read-only checks and guiding the user without running destructive commands. |
 
@@ -169,4 +171,4 @@ All skills follow [docs/skill-authoring.md](./docs/skill-authoring.md) (one skil
 
 ## Credits
 
-Some skills in this package were distilled from open references that served as inspiration and base for original skills written in this package's standard and voice, rather than copied: `emilkowalski/skills` and `vercel-labs/agent-skills`. See [NOTICE](./NOTICE) for license texts and adaptation notes. Crediting these sources does not imply endorsement by their authors.
+Some skills in this package were distilled from open references that served as inspiration and base for original skills written in this package's standard and voice, rather than copied: `emilkowalski/skills`, `vercel-labs/agent-skills`, and Modern Web Guidance. See [NOTICE](./NOTICE) for license texts and adaptation notes. Crediting these sources does not imply endorsement by their authors.

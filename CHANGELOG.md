@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `web-interface-development` skill in the stack-specific layer, covering semantic HTML and form construction, focus visibility, native component contracts, responsive CSS, layout stability, mobile-web behavior, and worst-case content, framework-neutral with setup detection mapping the rules onto the project's stack and six resources cited at the workflow steps that need them.
+
+### Changed
+
+- Credits updated for the sources distilled into the new skill: the `NOTICE` attribution record extends its existing entries and adds its first CC-BY 4.0 entry with attribution, license link, derivation note, and changes stated, and the README credits section names the three sources and points to `NOTICE`, implying no endorsement by the original authors.
+
 ## [1.1.0] - 2027-01-02
 
 ### Added

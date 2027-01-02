@@ -10,6 +10,8 @@ emilkowalski/skills
 
 Concepts adapted into `react-native-development`: the animation decision gate based on frequency and purpose, choosing the cheapest animation tool that works, keeping gesture and animation work on the UI thread, gesture tracking and release physics, interruptibility, restraint in motion, press feedback, and Expo animation practice. The source served as inspiration and base; the material was adapted and rewritten in the package standard.
 
+Concepts adapted into `web-interface-development`: from `mobile-native`, the mobile-web defect catalog, including sticky hover after a tap, tap highlight paired with real press feedback, viewport units, input zoom fixed at the cause, software-keyboard overlap, overscroll scoping, safe areas, control text selection, carousel axis ownership, browser-chrome theming, and capability media queries over device sniffing; from `fix-layout-shift`, layout stability, including reserving final size before content arrives, font fallback metric matching, media and embed dimensions, skeletons sized to real content, tabular numbers and reserved width for changing labels, interaction-state shifts, scrollbar gutter, scroll anchoring, and the limits of layout-shift measurement; and from `break-ui`, the worst-case data pass, including plausible worst cases per field, the truncate, wrap, or clamp decision with a route to the full value, and the check widths and conditions. The source served as inspiration and base; the concepts were adapted and rewritten in the package standard, and no passage was kept in full.
+
 License: MIT
 
 Copyright (c) 2026 Emil Kowalski
@@ -29,4 +31,17 @@ Credited to Vercel Labs.
 
 Concepts adapted into `react-native-development`: rendering correctness, virtualized list performance, native navigation, state architecture as it affects rendering, and native-feeling UI patterns such as safe areas, touch targets, native modals and menus, and image handling in lists. The source served as inspiration and base; the concepts were adapted and the rules were rewritten in the package standard, and no passage was kept in full.
 
+Concepts adapted into `web-interface-development`: the web interface rules from `web-design-guidelines`, turned from review rules into build rules plus a closing review pass, covering semantic structure, labels and accessible names, focus visibility, form construction, image dimensions and loading priority, content and empty states, navigation and URL state, dark-mode mechanics, locale formatting, hydration safety, hover and interactive states, and interface text. The source served as inspiration and base; the concepts were adapted and the rules were rewritten in the package standard, and no passage was kept in full.
+
 License note: on 2027-01-02 the upstream repository page was checked and its root contains no LICENSE, COPYING, or NOTICE file; its README ends with a License section whose content is only the word "MIT", with no license text and no named copyright holder. This entry records that situation faithfully: MIT is declared in the upstream README without a standalone license file, and the source is credited to Vercel Labs.
+
+--------------------------------------------------------------------------------
+
+Modern Web Guidance
+-------------------
+
+Modern Web Guidance by the Google Chrome team with Microsoft Edge, Mozilla Firefox, and MDN contributors; portions derived from MDN Web Docs, W3C, WHATWG, and IETF specifications, where applicable.
+
+Concepts adapted into `web-interface-development`: native component and form contracts, responsive CSS, Baseline and fallback discipline, build-time performance and security defaults, and accessibility guidance as build defaults only.
+
+License: the guide content is licensed under the Creative Commons Attribution 4.0 International license (CC-BY 4.0), https://creativecommons.org/licenses/by/4.0/. Changes made: selection of the guides relevant to this skill, condensation, and rewriting in the package's authoring standard, structure, and voice; no passage was kept in full or near-verbatim, and no software code from the source is included in this package. This attribution does not imply endorsement of this package by the Google Chrome team, Microsoft Edge, Mozilla Firefox, MDN contributors, or the authors of the specifications the guides derive from.
