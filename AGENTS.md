@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for coding agents working in **`dev-skills`** — a curated, stack-agnostic collection of modular agent skills authored in Markdown and installable via `npx skills add alexbruno/dev-skills`.
+Instructions for coding agents working in **`dev-skills`** — a curated collection of modular agent skills authored in Markdown and installable via `npx skills add alexbruno/dev-skills`. Most skills are stack-agnostic software-engineering skills, organized with interface and design skills and dedicated stack-specific skills in three catalog layers.
 
 ## Repository Map
 
@@ -65,3 +65,5 @@ Before claiming any skill or documentation change is complete, verify:
 - Use Conventional Commits (e.g., `feat(skills): ...`, `docs(readme): ...`, `refactor(skills): ...`, `chore: ...`) without local backlog IDs or `workflow/` references.
 - When updating the `README.md` lifecycle diagram, keep `Plan & Discover` above `Build, Verify & Learn` and render both subgraphs left-to-right.
 - Write Markdown prose (paragraphs, list items, blockquotes) as unwrapped single lines without hard column wrapping; preserve line breaks only for YAML frontmatter, code blocks, tables, and distinct metadata lines.
+- Keep every skill fully generic and usable in any project: never reference any client, employer, project, product, or application the repository owner works on; named technologies, platforms, libraries, and public design systems may appear only as subject matter or clearly framed recommendations, and distilled source names appear only in `NOTICE` and the README credits section as licensing attribution.
+- Keep the README usage-examples list exactly as it is: it is an introductory demonstration of the package, not a catalog. Do not add, remove, or rewrite examples when skills are added or changed, unless the owner explicitly asks.

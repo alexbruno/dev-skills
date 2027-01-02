@@ -1,6 +1,6 @@
 # dev-skills
 
-Curated, stack-agnostic agent skills for **spec-driven development**, **evidence-based verification**, **rapid onboarding to unfamiliar stacks**, and **eliminating recurring agent errors**.
+Curated agent skills for **spec-driven development**, **evidence-based verification**, **rapid onboarding to unfamiliar stacks**, and **eliminating recurring agent errors**. Most skills are stack-agnostic software-engineering skills; a dedicated layer adds stack-specific skills for the platforms you build on, composed with an interface and design layer that applies across platforms.
 
 ## Installation
 
@@ -37,7 +37,9 @@ Once installed, prompt your agent naturally. Here are a few high-leverage starti
 
 ## How the Skills Work Together
 
-The repository is organized as a modular engineering system rather than disconnected prompts. Each skill owns one job (see [Skill Authoring Standard](./docs/skill-authoring.md)) and composes along the delivery lifecycle:
+The repository is organized as a modular engineering system rather than disconnected prompts. Each skill owns one job (see [Skill Authoring Standard](./docs/skill-authoring.md)) and composes along the delivery lifecycle.
+
+The catalog is organized in three layers that compose with this lifecycle rather than replacing it. Core engineering skills drive the workflow itself, while interface and design skills and stack-specific skills supply the discipline and platform rules the workflow applies: `developer` implements against the applicable layer, and `code-review` checks the result against it.
 
 ```mermaid
 flowchart TB
@@ -54,14 +56,23 @@ flowchart TB
         direction LR
         C["<b>3. Incremental Build</b><br/>developer<br/>incremental-implementation<br/>code-simplification<br/>systematic-debugging"]
         D["<b>4. Verify, Review & Audit</b><br/>verification-and-testing<br/>code-review<br/>software-audit"]
-        E["<b>5. Learn & Release</b><br/>error-to-guardrail<br/>agent-preferences<br/>domain-knowledge<br/>operational-runbooks<br/>changelog-management<br/>npm-version-management"]
+        E["<b>5. Learn & Release</b><br/>error-to-guardrail<br/>agent-preferences<br/>domain-knowledge<br/>operational-runbooks<br/>changelog-management"]
         C --> D --> E
         D -.->|"Iterate"| C
+    end
+
+    subgraph stack["Stack-Specific Skills"]
+        direction LR
+        F["<b>React Native</b><br/>react-native-development"]
+        G["<b>Node.js / JS / TS with npm</b><br/>npm-version-management"]
+        F ~~~ G
     end
 
     P --> plan
     plan -->|"Scoped spec & plan"| deliver
     deliver -.->|"Guardrails, preferences & docs"| plan
+    deliver ~~~ stack
+    stack -.->|"Stack rules compose into the build"| C
 ```
 
 - **Lean / Solo Mode (default for fast sprints)**: Start with `environment-preflight` and `codebase-indexing` (+ `unfamiliar-stack-onboarding` on new stacks), scope work with `spec-driven-workflow` (`SPEC.md` & `PLAN.md`), build in verified slices (`incremental-implementation` + `verification-and-testing`), and capture durable lessons as deterministic checks (`error-to-guardrail`) or versioned project knowledge (`agent-preferences`, `domain-knowledge`, `operational-runbooks`, `decision-records`).
@@ -94,9 +105,13 @@ flowchart TB
   - `software-audit` uses `environment-preflight`, `codebase-indexing`, `code-simplification`, and `verification-and-testing` evidence to write immutable reports in `workflow/audits/`.
   - For bugs/regressions or recurring error classes surfaced in an audit, recommendations hand off to `systematic-debugging` and `error-to-guardrail`, while `product-owner`, `architect`, and `developer` reconcile findings with evidence in `workflow/BACKLOG.md`.
 
-## Available Skills (21)
+## Available Skills (22)
 
-### Discovery & Stack Onboarding
+The catalog has three layers. **Core Engineering Skills** govern how projects are discovered, specified, built, verified, and remembered, independent of the stack being built. **Interface & Design Skills** carry interface discipline that applies across platforms, and that layer gains its own group below as its skills ship. **Stack-Specific Skills** carry rules dedicated to one stack, named in each description. Layers compose with the delivery lifecycle rather than replacing it: the core group keeps its lifecycle subheadings, which say when in the flow a skill acts, while the layer says what a skill is bound to.
+
+### Core Engineering Skills
+
+#### Discovery & Stack Onboarding
 
 | Skill | Description |
 | :--- | :--- |
@@ -104,7 +119,7 @@ flowchart TB
 | [`codebase-indexing`](./skills/codebase-indexing/SKILL.md) | Index, synchronize, and query a codebase using pre-installed CodeGraph (`.codegraph/`) and Repomix (`.codegraph/repomix-output.md`, with root fallback) binaries, guiding users to official docs when missing. |
 | [`unfamiliar-stack-onboarding`](./skills/unfamiliar-stack-onboarding/SKILL.md) | Learn the local idiom of an unfamiliar language/framework, establish the fastest feedback loop, and prove a working vertical slice before abstracting. |
 
-### Workflow, Planning & Roles
+#### Workflow, Planning & Roles
 
 | Skill | Description |
 | :--- | :--- |
@@ -115,7 +130,7 @@ flowchart TB
 | [`developer`](./skills/developer/SKILL.md) | Optional Software Developer role owning focused code implementation, testing, and review remediation against an Architect's `workflow/<change-slug>/` plan. |
 | [`product-owner`](./skills/product-owner/SKILL.md) | Optional Scrum/Kanban Product Owner role for backlog framing (`workflow/BACKLOG.md`) and delivery value validation (`VALIDATION.md`). |
 
-### Implementation & Debugging
+#### Implementation & Debugging
 
 | Skill | Description |
 | :--- | :--- |
@@ -123,7 +138,7 @@ flowchart TB
 | [`code-simplification`](./skills/code-simplification/SKILL.md) | Canonical KISS-first doctrine (with SOLID as a contextual OOP heuristic) to simplify code and clean dead/unused code without changing behavior. |
 | [`systematic-debugging`](./skills/systematic-debugging/SKILL.md) | Root-cause analysis, failing regression tests, and disciplined debugging before applying fixes. |
 
-### Verification, Review & Auditing
+#### Verification, Review & Auditing
 
 | Skill | Description |
 | :--- | :--- |
@@ -131,7 +146,7 @@ flowchart TB
 | [`code-review`](./skills/code-review/SKILL.md) | Structured, seven-axis code review aligned with `spec-driven-workflow` (`SPEC.md`, `PLAN.md`, `REVIEW.md`), with untrusted PR input guardrails. |
 | [`software-audit`](./skills/software-audit/SKILL.md) | On-demand comprehensive quality and security audit across nine dimensions, writing immutable, secret-redacted reports to `workflow/audits/<Audit ID>.md`. |
 
-### Continuous Improvement & Release Hygiene
+#### Continuous Improvement & Release Hygiene
 
 | Skill | Description |
 | :--- | :--- |
@@ -140,8 +155,18 @@ flowchart TB
 | [`domain-knowledge`](./skills/domain-knowledge/SKILL.md) | Capture ubiquitous language, domain terminology, and durable business invariants in `docs/domain.md` (referenced from `AGENTS.md`) so agents share the project's domain vocabulary and rules. |
 | [`operational-runbooks`](./skills/operational-runbooks/SKILL.md) | Document repeatable operational procedures, environment constraints, and recovery/rollback steps as concise, secret-free runbooks in `docs/runbooks/` (referenced from `AGENTS.md`). |
 | [`changelog-management`](./skills/changelog-management/SKILL.md) | Standardized changelog maintenance following Keep a Changelog and SemVer in `CHANGELOG.md`. |
-| [`npm-version-management`](./skills/npm-version-management/SKILL.md) | Advisory policy for `npm version` workflow: detects manual `package.json` version edits or Git tag drift via read-only checks and guides the user without running destructive commands. |
+
+### Stack-Specific Skills
+
+| Skill | Description |
+| :--- | :--- |
+| [`react-native-development`](./skills/react-native-development/SKILL.md) | For React Native: build and fix interfaces that render correctly, scroll smoothly, and feel native, covering rendering correctness, virtualized lists, native navigation, state architecture, gestures, and animation, with Expo-specific mechanisms isolated in a resource. |
+| [`npm-version-management`](./skills/npm-version-management/SKILL.md) | For Node.js, JS, and TS projects using npm: advisory policy for the `npm version` workflow, detecting manual `package.json` version edits or Git tag drift via read-only checks and guiding the user without running destructive commands. |
 
 ## Authoring Standard
 
 All skills follow [docs/skill-authoring.md](./docs/skill-authoring.md) (one skill = one job, concise frontmatter with positive/negative triggers, context-budget discipline).
+
+## Credits
+
+Some skills in this package were distilled from open references that served as inspiration and base for original skills written in this package's standard and voice, rather than copied: `emilkowalski/skills` and `vercel-labs/agent-skills`. See [NOTICE](./NOTICE) for license texts and adaptation notes. Crediting these sources does not imply endorsement by their authors.

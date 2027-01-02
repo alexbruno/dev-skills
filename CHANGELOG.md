@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `react-native-development` skill in the stack-specific layer, covering rendering correctness, virtualized list performance, native navigation, state architecture, gestures and animation, and native-feeling UI patterns, with a neutral React Native core and Expo specifics isolated in a dedicated resource.
+- `NOTICE` file as the canonical attribution record for the sources distilled into the new skill, stating that they served as inspiration and base for original material adapted and rewritten in the package standard, together with a short README credits section pointing to it and implying no endorsement by the original authors.
+
+### Changed
+
+- Skill catalog restructured into three layers, core engineering, interface and design, and stack-specific, which compose with the existing lifecycle organization rather than replacing it.
+- Package positioning updated to state that most skills are stack-agnostic software-engineering skills, with a dedicated layer of stack-specific skills composed with an interface and design layer that applies across platforms.
+- `npm-version-management` moved to the stack-specific layer, since its rules apply only to Node.js, JS, and TS projects using npm; its catalog placement changed and the skill itself is unchanged.
+- Genericity rule added to the authoring documentation: skills never reference any client, employer, project, product, or application, and named technologies, platforms, libraries, and public design systems appear only as subject matter or clearly framed recommendations.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added

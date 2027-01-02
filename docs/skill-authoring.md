@@ -67,7 +67,8 @@ Use the sections that fit the skill; omit empty ones.
 - Imperative, direct, evidence-based.
 - Avoid absolute claims ("inevitably", "always") unless true by construction.
 - Avoid "credential theater": name a standard only if the skill uses it operationally.
-- No secrets, credentials, absolute local paths, or client/proprietary references.
+- No secrets, credentials, or absolute local paths.
+- **Genericity**: every skill is written to be usable in any project and never references any client, employer, project, product, or application the author works on. Named technologies, platforms, libraries, and public design systems may appear only as subject matter or clearly framed recommendations; lessons learned in real use are generalized before they land, and distilled source names appear only as licensing attribution outside the skills.
 
 ## 7. Triggers
 

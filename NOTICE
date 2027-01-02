@@ -1,0 +1,32 @@
+Third-Party Notices
+===================
+
+This file is the canonical attribution record for third-party sources distilled into skills in this package. Each source listed below served as inspiration and base for an original skill of this package: the concepts were adapted and the material was rewritten in the package's authoring standard, structure, and voice, rather than copied. No passage from any source listed below was kept in full. Listing a source here records attribution only and does not imply endorsement of this package by the original authors.
+
+--------------------------------------------------------------------------------
+
+emilkowalski/skills
+-------------------
+
+Concepts adapted into `react-native-development`: the animation decision gate based on frequency and purpose, choosing the cheapest animation tool that works, keeping gesture and animation work on the UI thread, gesture tracking and release physics, interruptibility, restraint in motion, press feedback, and Expo animation practice. The source served as inspiration and base; the material was adapted and rewritten in the package standard.
+
+License: MIT
+
+Copyright (c) 2026 Emil Kowalski
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+vercel-labs/agent-skills
+------------------------
+
+Credited to Vercel Labs.
+
+Concepts adapted into `react-native-development`: rendering correctness, virtualized list performance, native navigation, state architecture as it affects rendering, and native-feeling UI patterns such as safe areas, touch targets, native modals and menus, and image handling in lists. The source served as inspiration and base; the concepts were adapted and the rules were rewritten in the package standard, and no passage was kept in full.
+
+License note: on 2027-01-02 the upstream repository page was checked and its root contains no LICENSE, COPYING, or NOTICE file; its README ends with a License section whose content is only the word "MIT", with no license text and no named copyright holder. This entry records that situation faithfully: MIT is declared in the upstream README without a standalone license file, and the source is credited to Vercel Labs.
