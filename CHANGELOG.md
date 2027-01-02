@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2027-01-02
+
 ### Added
 
 - `web-interface-development` skill in the stack-specific layer, covering semantic HTML and form construction, focus visibility, native component contracts, responsive CSS, layout stability, mobile-web behavior, and worst-case content, framework-neutral with setup detection mapping the rules onto the project's stack and six resources cited at the workflow steps that need them.
@@ -41,6 +43,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Renamed Product Backlog item statuses to `Backlog` -> `Refining` -> `Todo` -> `In Progress` -> `Done` across `spec-driven-workflow`, `product-owner`, `architect`, and `README.md`.
 - Tightened local skill validation and authoring checks (#1).
 
-[Unreleased]: https://github.com/alexbruno/dev-skills/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/alexbruno/dev-skills/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/alexbruno/dev-skills/releases/tag/v1.2.0
 [1.1.0]: https://github.com/alexbruno/dev-skills/releases/tag/v1.1.0
 [1.0.0]: https://github.com/alexbruno/dev-skills/releases/tag/v1.0.0
