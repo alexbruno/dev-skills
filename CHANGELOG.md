@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-02
+
 ### Added
 
 - `react-native-development` skill in the stack-specific layer, covering rendering correctness, virtualized list performance, native navigation, state architecture, gestures and animation, and native-feeling UI patterns, with a neutral React Native core and Expo specifics isolated in a dedicated resource.
@@ -31,5 +33,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Renamed Product Backlog item statuses to `Backlog` -> `Refining` -> `Todo` -> `In Progress` -> `Done` across `spec-driven-workflow`, `product-owner`, `architect`, and `README.md`.
 - Tightened local skill validation and authoring checks (#1).
 
-[Unreleased]: https://github.com/alexbruno/dev-skills/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/alexbruno/dev-skills/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/alexbruno/dev-skills/releases/tag/v1.1.0
 [1.0.0]: https://github.com/alexbruno/dev-skills/releases/tag/v1.0.0
